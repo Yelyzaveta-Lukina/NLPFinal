@@ -20,10 +20,10 @@ Use:
 
 ```python
 import nltk
-nltk.data.path.insert(0, "nltk_data")   # repo-relative; use an absolute path in code
+nltk.data.path[:] = ["/abs/path/to/nltk_data"]   # replace, not insert: an unzipped ~/nltk_data would otherwise win
 ```
 
 The build copies this folder into `site/nltk_data.zip` for the browser.
 Verified in CPython with NLTK 3.9.4 (Python 3.12) and 3.10.4 (Python 3.13): stopwords,
 `word_tokenize`, `FreqDist`, collocations and VADER all load from these zips alone.
-Not yet verified inside Pyodide (its CDN was blocked in our sandbox).
+Verified inside Pyodide 314.0.8 in headless Chromium (Nov 2026) with a self-hosted copy of the official release (the CDN was blocked in our sandbox): `tests/test_site.py::test_analyzer_real_pyodide`.
