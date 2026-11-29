@@ -1,0 +1,8 @@
+{
+  "kind": "synthetic-demo",
+  "label": "Synthetic demo data (fictional postings)",
+  "generator": "scripts/make_demo_sample.py",
+  "seed": 42,
+  "n_rows": 1000,
+  "note": "Fictional job postings composed from templates for development and demo. Not the Kaggle dataset. Replace with scripts/make_sample.py output for real results."
+}

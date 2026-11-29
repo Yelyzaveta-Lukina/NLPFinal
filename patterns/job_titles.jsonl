@@ -1,0 +1,111 @@
+{"label": "JOB_TITLE", "pattern": "data analyst", "id": "data-analyst"}
+{"label": "JOB_TITLE", "pattern": "data analysts", "id": "data-analyst"}
+{"label": "JOB_TITLE", "pattern": "business data analyst", "id": "data-analyst"}
+{"label": "JOB_TITLE", "pattern": "data scientist", "id": "data-scientist"}
+{"label": "JOB_TITLE", "pattern": "data scientists", "id": "data-scientist"}
+{"label": "JOB_TITLE", "pattern": "data engineer", "id": "data-engineer"}
+{"label": "JOB_TITLE", "pattern": "data engineers", "id": "data-engineer"}
+{"label": "JOB_TITLE", "pattern": "machine learning engineer", "id": "machine-learning-engineer"}
+{"label": "JOB_TITLE", "pattern": "ml engineer", "id": "machine-learning-engineer"}
+{"label": "JOB_TITLE", "pattern": "business analyst", "id": "business-analyst"}
+{"label": "JOB_TITLE", "pattern": "business analysts", "id": "business-analyst"}
+{"label": "JOB_TITLE", "pattern": "business intelligence analyst", "id": "business-intelligence-analyst"}
+{"label": "JOB_TITLE", "pattern": "bi analyst", "id": "business-intelligence-analyst"}
+{"label": "JOB_TITLE", "pattern": "bi developer", "id": "business-intelligence-analyst"}
+{"label": "JOB_TITLE", "pattern": "software engineer", "id": "software-engineer"}
+{"label": "JOB_TITLE", "pattern": "software engineers", "id": "software-engineer"}
+{"label": "JOB_TITLE", "pattern": "software developer", "id": "software-engineer"}
+{"label": "JOB_TITLE", "pattern": "software developers", "id": "software-engineer"}
+{"label": "JOB_TITLE", "pattern": "front-end developer", "id": "frontend-developer"}
+{"label": "JOB_TITLE", "pattern": "frontend developer", "id": "frontend-developer"}
+{"label": "JOB_TITLE", "pattern": "front end developer", "id": "frontend-developer"}
+{"label": "JOB_TITLE", "pattern": "front-end engineer", "id": "frontend-developer"}
+{"label": "JOB_TITLE", "pattern": "frontend engineer", "id": "frontend-developer"}
+{"label": "JOB_TITLE", "pattern": "back-end developer", "id": "backend-developer"}
+{"label": "JOB_TITLE", "pattern": "backend developer", "id": "backend-developer"}
+{"label": "JOB_TITLE", "pattern": "back end developer", "id": "backend-developer"}
+{"label": "JOB_TITLE", "pattern": "backend engineer", "id": "backend-developer"}
+{"label": "JOB_TITLE", "pattern": "back-end engineer", "id": "backend-developer"}
+{"label": "JOB_TITLE", "pattern": "full stack developer", "id": "full-stack-developer"}
+{"label": "JOB_TITLE", "pattern": "full-stack developer", "id": "full-stack-developer"}
+{"label": "JOB_TITLE", "pattern": "full stack engineer", "id": "full-stack-developer"}
+{"label": "JOB_TITLE", "pattern": "full-stack engineer", "id": "full-stack-developer"}
+{"label": "JOB_TITLE", "pattern": "web developer", "id": "web-developer"}
+{"label": "JOB_TITLE", "pattern": "web developers", "id": "web-developer"}
+{"label": "JOB_TITLE", "pattern": "mobile developer", "id": "mobile-developer"}
+{"label": "JOB_TITLE", "pattern": "ios developer", "id": "mobile-developer"}
+{"label": "JOB_TITLE", "pattern": "android developer", "id": "mobile-developer"}
+{"label": "JOB_TITLE", "pattern": "devops engineer", "id": "devops-engineer"}
+{"label": "JOB_TITLE", "pattern": "site reliability engineer", "id": "devops-engineer"}
+{"label": "JOB_TITLE", "pattern": "sre", "id": "devops-engineer"}
+{"label": "JOB_TITLE", "pattern": "cloud engineer", "id": "cloud-engineer"}
+{"label": "JOB_TITLE", "pattern": "cloud architect", "id": "cloud-engineer"}
+{"label": "JOB_TITLE", "pattern": "qa engineer", "id": "qa-engineer"}
+{"label": "JOB_TITLE", "pattern": "quality assurance engineer", "id": "qa-engineer"}
+{"label": "JOB_TITLE", "pattern": "test engineer", "id": "qa-engineer"}
+{"label": "JOB_TITLE", "pattern": "qa analyst", "id": "qa-engineer"}
+{"label": "JOB_TITLE", "pattern": "security analyst", "id": "security-analyst"}
+{"label": "JOB_TITLE", "pattern": "cybersecurity analyst", "id": "security-analyst"}
+{"label": "JOB_TITLE", "pattern": "security engineer", "id": "security-analyst"}
+{"label": "JOB_TITLE", "pattern": "information security analyst", "id": "security-analyst"}
+{"label": "JOB_TITLE", "pattern": "systems administrator", "id": "systems-administrator"}
+{"label": "JOB_TITLE", "pattern": "system administrator", "id": "systems-administrator"}
+{"label": "JOB_TITLE", "pattern": "sysadmin", "id": "systems-administrator"}
+{"label": "JOB_TITLE", "pattern": "network engineer", "id": "network-engineer"}
+{"label": "JOB_TITLE", "pattern": "network administrator", "id": "network-engineer"}
+{"label": "JOB_TITLE", "pattern": "it support specialist", "id": "it-support-specialist"}
+{"label": "JOB_TITLE", "pattern": "help desk technician", "id": "it-support-specialist"}
+{"label": "JOB_TITLE", "pattern": "desktop support technician", "id": "it-support-specialist"}
+{"label": "JOB_TITLE", "pattern": "it specialist", "id": "it-support-specialist"}
+{"label": "JOB_TITLE", "pattern": "solutions architect", "id": "solutions-architect"}
+{"label": "JOB_TITLE", "pattern": "solution architect", "id": "solutions-architect"}
+{"label": "JOB_TITLE", "pattern": "engineering manager", "id": "engineering-manager"}
+{"label": "JOB_TITLE", "pattern": "software engineering manager", "id": "engineering-manager"}
+{"label": "JOB_TITLE", "pattern": "product manager", "id": "product-manager"}
+{"label": "JOB_TITLE", "pattern": "product owner", "id": "product-manager"}
+{"label": "JOB_TITLE", "pattern": "project manager", "id": "project-manager"}
+{"label": "JOB_TITLE", "pattern": "project coordinator", "id": "project-manager"}
+{"label": "JOB_TITLE", "pattern": "program manager", "id": "program-manager"}
+{"label": "JOB_TITLE", "pattern": "scrum master", "id": "scrum-master"}
+{"label": "JOB_TITLE", "pattern": "ux designer", "id": "ux-designer"}
+{"label": "JOB_TITLE", "pattern": "ui/ux designer", "id": "ux-designer"}
+{"label": "JOB_TITLE", "pattern": "product designer", "id": "ux-designer"}
+{"label": "JOB_TITLE", "pattern": "ux researcher", "id": "ux-designer"}
+{"label": "JOB_TITLE", "pattern": "graphic designer", "id": "graphic-designer"}
+{"label": "JOB_TITLE", "pattern": "marketing manager", "id": "marketing-manager"}
+{"label": "JOB_TITLE", "pattern": "digital marketing manager", "id": "marketing-manager"}
+{"label": "JOB_TITLE", "pattern": "marketing specialist", "id": "marketing-specialist"}
+{"label": "JOB_TITLE", "pattern": "marketing coordinator", "id": "marketing-specialist"}
+{"label": "JOB_TITLE", "pattern": "digital marketing specialist", "id": "marketing-specialist"}
+{"label": "JOB_TITLE", "pattern": "sales representative", "id": "sales-representative"}
+{"label": "JOB_TITLE", "pattern": "sales associate", "id": "sales-representative"}
+{"label": "JOB_TITLE", "pattern": "account executive", "id": "sales-representative"}
+{"label": "JOB_TITLE", "pattern": "sales development representative", "id": "sales-representative"}
+{"label": "JOB_TITLE", "pattern": "account manager", "id": "account-manager"}
+{"label": "JOB_TITLE", "pattern": "customer success manager", "id": "account-manager"}
+{"label": "JOB_TITLE", "pattern": "customer service representative", "id": "customer-service-representative"}
+{"label": "JOB_TITLE", "pattern": "customer support specialist", "id": "customer-service-representative"}
+{"label": "JOB_TITLE", "pattern": "call center representative", "id": "customer-service-representative"}
+{"label": "JOB_TITLE", "pattern": "financial analyst", "id": "financial-analyst"}
+{"label": "JOB_TITLE", "pattern": "finance analyst", "id": "financial-analyst"}
+{"label": "JOB_TITLE", "pattern": "fp&a analyst", "id": "financial-analyst"}
+{"label": "JOB_TITLE", "pattern": "accountant", "id": "accountant"}
+{"label": "JOB_TITLE", "pattern": "staff accountant", "id": "accountant"}
+{"label": "JOB_TITLE", "pattern": "senior accountant", "id": "accountant"}
+{"label": "JOB_TITLE", "pattern": "operations manager", "id": "operations-manager"}
+{"label": "JOB_TITLE", "pattern": "operations analyst", "id": "operations-manager"}
+{"label": "JOB_TITLE", "pattern": "hr specialist", "id": "hr-specialist"}
+{"label": "JOB_TITLE", "pattern": "human resources specialist", "id": "hr-specialist"}
+{"label": "JOB_TITLE", "pattern": "recruiter", "id": "hr-specialist"}
+{"label": "JOB_TITLE", "pattern": "hr generalist", "id": "hr-specialist"}
+{"label": "JOB_TITLE", "pattern": "talent acquisition specialist", "id": "hr-specialist"}
+{"label": "JOB_TITLE", "pattern": "registered nurse", "id": "registered-nurse"}
+{"label": "JOB_TITLE", "pattern": "rn", "id": "registered-nurse"}
+{"label": "JOB_TITLE", "pattern": "medical assistant", "id": "medical-assistant"}
+{"label": "JOB_TITLE", "pattern": "administrative assistant", "id": "administrative-assistant"}
+{"label": "JOB_TITLE", "pattern": "office manager", "id": "administrative-assistant"}
+{"label": "JOB_TITLE", "pattern": "executive assistant", "id": "administrative-assistant"}
+{"label": "JOB_TITLE", "pattern": "technical writer", "id": "technical-writer"}
+{"label": "JOB_TITLE", "pattern": "supply chain analyst", "id": "supply-chain-analyst"}
+{"label": "JOB_TITLE", "pattern": "logistics coordinator", "id": "supply-chain-analyst"}
+{"label": "JOB_TITLE", "pattern": "logistics analyst", "id": "supply-chain-analyst"}

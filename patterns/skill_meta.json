@@ -1,0 +1,778 @@
+{
+ "job_titles": {
+  "account-manager": {
+   "family": "sales",
+   "name": "Account manager"
+  },
+  "accountant": {
+   "family": "finance",
+   "name": "Accountant"
+  },
+  "administrative-assistant": {
+   "family": "business",
+   "name": "Administrative assistant"
+  },
+  "backend-developer": {
+   "family": "engineering",
+   "name": "Back-end developer"
+  },
+  "business-analyst": {
+   "family": "business",
+   "name": "Business analyst"
+  },
+  "business-intelligence-analyst": {
+   "family": "data",
+   "name": "Business intelligence analyst"
+  },
+  "cloud-engineer": {
+   "family": "engineering",
+   "name": "Cloud engineer"
+  },
+  "customer-service-representative": {
+   "family": "business",
+   "name": "Customer service representative"
+  },
+  "data-analyst": {
+   "family": "data",
+   "name": "Data analyst"
+  },
+  "data-engineer": {
+   "family": "data",
+   "name": "Data engineer"
+  },
+  "data-scientist": {
+   "family": "data",
+   "name": "Data scientist"
+  },
+  "devops-engineer": {
+   "family": "engineering",
+   "name": "DevOps engineer"
+  },
+  "engineering-manager": {
+   "family": "engineering",
+   "name": "Engineering manager"
+  },
+  "financial-analyst": {
+   "family": "finance",
+   "name": "Financial analyst"
+  },
+  "frontend-developer": {
+   "family": "engineering",
+   "name": "Front-end developer"
+  },
+  "full-stack-developer": {
+   "family": "engineering",
+   "name": "Full-stack developer"
+  },
+  "graphic-designer": {
+   "family": "design",
+   "name": "Graphic designer"
+  },
+  "hr-specialist": {
+   "family": "business",
+   "name": "HR specialist"
+  },
+  "it-support-specialist": {
+   "family": "engineering",
+   "name": "IT support specialist"
+  },
+  "machine-learning-engineer": {
+   "family": "data",
+   "name": "Machine learning engineer"
+  },
+  "marketing-manager": {
+   "family": "marketing",
+   "name": "Marketing manager"
+  },
+  "marketing-specialist": {
+   "family": "marketing",
+   "name": "Marketing specialist"
+  },
+  "medical-assistant": {
+   "family": "healthcare",
+   "name": "Medical assistant"
+  },
+  "mobile-developer": {
+   "family": "engineering",
+   "name": "Mobile developer"
+  },
+  "network-engineer": {
+   "family": "engineering",
+   "name": "Network engineer"
+  },
+  "operations-manager": {
+   "family": "business",
+   "name": "Operations manager"
+  },
+  "product-manager": {
+   "family": "business",
+   "name": "Product manager"
+  },
+  "program-manager": {
+   "family": "business",
+   "name": "Program manager"
+  },
+  "project-manager": {
+   "family": "business",
+   "name": "Project manager"
+  },
+  "qa-engineer": {
+   "family": "engineering",
+   "name": "QA engineer"
+  },
+  "registered-nurse": {
+   "family": "healthcare",
+   "name": "Registered nurse"
+  },
+  "sales-representative": {
+   "family": "sales",
+   "name": "Sales representative"
+  },
+  "scrum-master": {
+   "family": "business",
+   "name": "Scrum master"
+  },
+  "security-analyst": {
+   "family": "engineering",
+   "name": "Security analyst"
+  },
+  "software-engineer": {
+   "family": "engineering",
+   "name": "Software engineer"
+  },
+  "solutions-architect": {
+   "family": "engineering",
+   "name": "Solutions architect"
+  },
+  "supply-chain-analyst": {
+   "family": "business",
+   "name": "Supply chain analyst"
+  },
+  "systems-administrator": {
+   "family": "engineering",
+   "name": "Systems administrator"
+  },
+  "technical-writer": {
+   "family": "business",
+   "name": "Technical writer"
+  },
+  "ux-designer": {
+   "family": "design",
+   "name": "UX designer"
+  },
+  "web-developer": {
+   "family": "engineering",
+   "name": "Web developer"
+  }
+ },
+ "skills": {
+  "ab-testing": {
+   "category": "data",
+   "name": "A/B testing"
+  },
+  "account-management": {
+   "category": "business",
+   "name": "Account management"
+  },
+  "accounting": {
+   "category": "finance",
+   "name": "Accounting"
+  },
+  "adaptability": {
+   "category": "soft",
+   "name": "Adaptability"
+  },
+  "adobe-creative-suite": {
+   "category": "design",
+   "name": "Adobe Creative Suite"
+  },
+  "agile": {
+   "category": "process",
+   "name": "Agile"
+  },
+  "airflow": {
+   "category": "data",
+   "name": "Airflow"
+  },
+  "angular": {
+   "category": "web",
+   "name": "Angular"
+  },
+  "ansible": {
+   "category": "cloud",
+   "name": "Ansible"
+  },
+  "artificial-intelligence": {
+   "category": "ai",
+   "name": "Artificial intelligence"
+  },
+  "attention-to-detail": {
+   "category": "soft",
+   "name": "Attention to detail"
+  },
+  "aws": {
+   "category": "cloud",
+   "name": "AWS"
+  },
+  "azure": {
+   "category": "cloud",
+   "name": "Microsoft Azure"
+  },
+  "bash": {
+   "category": "programming",
+   "name": "Bash / shell scripting"
+  },
+  "big-data": {
+   "category": "data",
+   "name": "Big data"
+  },
+  "budgeting": {
+   "category": "finance",
+   "name": "Budgeting"
+  },
+  "business-analysis": {
+   "category": "business",
+   "name": "Business analysis"
+  },
+  "business-intelligence": {
+   "category": "data",
+   "name": "Business intelligence"
+  },
+  "change-management": {
+   "category": "business",
+   "name": "Change management"
+  },
+  "ci-cd": {
+   "category": "cloud",
+   "name": "CI/CD"
+  },
+  "cloud-computing": {
+   "category": "cloud",
+   "name": "Cloud computing"
+  },
+  "communication": {
+   "category": "soft",
+   "name": "Communication"
+  },
+  "compliance": {
+   "category": "business",
+   "name": "Compliance"
+  },
+  "computer-vision": {
+   "category": "ai",
+   "name": "Computer vision"
+  },
+  "confluence": {
+   "category": "tools",
+   "name": "Confluence"
+  },
+  "content-marketing": {
+   "category": "marketing",
+   "name": "Content marketing"
+  },
+  "cpp": {
+   "category": "programming",
+   "name": "C++"
+  },
+  "creativity": {
+   "category": "soft",
+   "name": "Creativity"
+  },
+  "critical-thinking": {
+   "category": "soft",
+   "name": "Critical thinking"
+  },
+  "crm": {
+   "category": "business",
+   "name": "CRM"
+  },
+  "csharp": {
+   "category": "programming",
+   "name": "C#"
+  },
+  "css": {
+   "category": "web",
+   "name": "CSS"
+  },
+  "customer-focus": {
+   "category": "soft",
+   "name": "Customer focus"
+  },
+  "customer-service": {
+   "category": "business",
+   "name": "Customer service"
+  },
+  "cybersecurity": {
+   "category": "security",
+   "name": "Cybersecurity"
+  },
+  "data-analysis": {
+   "category": "data",
+   "name": "Data analysis"
+  },
+  "data-governance": {
+   "category": "data",
+   "name": "Data governance"
+  },
+  "data-modeling": {
+   "category": "data",
+   "name": "Data modeling"
+  },
+  "data-quality": {
+   "category": "data",
+   "name": "Data quality"
+  },
+  "data-visualization": {
+   "category": "data",
+   "name": "Data visualization"
+  },
+  "data-warehousing": {
+   "category": "data",
+   "name": "Data warehousing"
+  },
+  "databricks": {
+   "category": "data",
+   "name": "Databricks"
+  },
+  "dbt": {
+   "category": "data",
+   "name": "dbt"
+  },
+  "deep-learning": {
+   "category": "ai",
+   "name": "Deep learning"
+  },
+  "devops": {
+   "category": "cloud",
+   "name": "DevOps"
+  },
+  "digital-marketing": {
+   "category": "marketing",
+   "name": "Digital marketing"
+  },
+  "django": {
+   "category": "web",
+   "name": "Django"
+  },
+  "docker": {
+   "category": "cloud",
+   "name": "Docker"
+  },
+  "dotnet": {
+   "category": "programming",
+   "name": ".NET"
+  },
+  "electronic-health-records": {
+   "category": "healthcare",
+   "name": "Electronic health records"
+  },
+  "erp": {
+   "category": "business",
+   "name": "ERP"
+  },
+  "etl": {
+   "category": "data",
+   "name": "ETL"
+  },
+  "excel": {
+   "category": "tools",
+   "name": "Microsoft Excel"
+  },
+  "figma": {
+   "category": "design",
+   "name": "Figma"
+  },
+  "financial-analysis": {
+   "category": "finance",
+   "name": "Financial analysis"
+  },
+  "flask": {
+   "category": "web",
+   "name": "Flask"
+  },
+  "forecasting": {
+   "category": "finance",
+   "name": "Forecasting"
+  },
+  "gcp": {
+   "category": "cloud",
+   "name": "Google Cloud"
+  },
+  "generative-ai": {
+   "category": "ai",
+   "name": "Generative AI"
+  },
+  "git": {
+   "category": "tools",
+   "name": "Git"
+  },
+  "go": {
+   "category": "programming",
+   "name": "Go (Golang)"
+  },
+  "google-analytics": {
+   "category": "marketing",
+   "name": "Google Analytics"
+  },
+  "graphql": {
+   "category": "web",
+   "name": "GraphQL"
+  },
+  "hadoop": {
+   "category": "data",
+   "name": "Hadoop"
+  },
+  "hipaa": {
+   "category": "business",
+   "name": "HIPAA"
+  },
+  "html": {
+   "category": "web",
+   "name": "HTML"
+  },
+  "hubspot": {
+   "category": "marketing",
+   "name": "HubSpot"
+  },
+  "interpersonal-skills": {
+   "category": "soft",
+   "name": "Interpersonal skills"
+  },
+  "java": {
+   "category": "programming",
+   "name": "Java"
+  },
+  "javascript": {
+   "category": "programming",
+   "name": "JavaScript"
+  },
+  "jenkins": {
+   "category": "cloud",
+   "name": "Jenkins"
+  },
+  "jira": {
+   "category": "tools",
+   "name": "Jira"
+  },
+  "kafka": {
+   "category": "data",
+   "name": "Kafka"
+  },
+  "kotlin": {
+   "category": "programming",
+   "name": "Kotlin"
+  },
+  "kubernetes": {
+   "category": "cloud",
+   "name": "Kubernetes"
+  },
+  "leadership": {
+   "category": "soft",
+   "name": "Leadership"
+  },
+  "linux": {
+   "category": "cloud",
+   "name": "Linux"
+  },
+  "looker": {
+   "category": "data",
+   "name": "Looker"
+  },
+  "machine-learning": {
+   "category": "ai",
+   "name": "Machine learning"
+  },
+  "market-research": {
+   "category": "marketing",
+   "name": "Market research"
+  },
+  "matlab": {
+   "category": "programming",
+   "name": "MATLAB"
+  },
+  "mentoring": {
+   "category": "soft",
+   "name": "Mentoring"
+  },
+  "microservices": {
+   "category": "cloud",
+   "name": "Microservices"
+  },
+  "microsoft-office": {
+   "category": "tools",
+   "name": "Microsoft Office"
+  },
+  "mlops": {
+   "category": "ai",
+   "name": "MLOps"
+  },
+  "mobile-development": {
+   "category": "engineering",
+   "name": "Mobile development"
+  },
+  "mongodb": {
+   "category": "data",
+   "name": "MongoDB"
+  },
+  "mysql": {
+   "category": "data",
+   "name": "MySQL"
+  },
+  "negotiation": {
+   "category": "soft",
+   "name": "Negotiation"
+  },
+  "network-security": {
+   "category": "security",
+   "name": "Network security"
+  },
+  "networking": {
+   "category": "cloud",
+   "name": "Networking"
+  },
+  "nlp": {
+   "category": "ai",
+   "name": "Natural language processing"
+  },
+  "nodejs": {
+   "category": "web",
+   "name": "Node.js"
+  },
+  "nosql": {
+   "category": "data",
+   "name": "NoSQL"
+  },
+  "numpy": {
+   "category": "data",
+   "name": "NumPy"
+  },
+  "object-oriented-programming": {
+   "category": "engineering",
+   "name": "Object-oriented programming"
+  },
+  "oracle-db": {
+   "category": "data",
+   "name": "Oracle Database"
+  },
+  "organizational-skills": {
+   "category": "soft",
+   "name": "Organizational skills"
+  },
+  "pandas": {
+   "category": "data",
+   "name": "pandas"
+  },
+  "patient-care": {
+   "category": "healthcare",
+   "name": "Patient care"
+  },
+  "php": {
+   "category": "programming",
+   "name": "PHP"
+  },
+  "postgresql": {
+   "category": "data",
+   "name": "PostgreSQL"
+  },
+  "power-bi": {
+   "category": "data",
+   "name": "Power BI"
+  },
+  "powerpoint": {
+   "category": "tools",
+   "name": "PowerPoint"
+  },
+  "predictive-modeling": {
+   "category": "ai",
+   "name": "Predictive modeling"
+  },
+  "presentation-skills": {
+   "category": "soft",
+   "name": "Presentation skills"
+  },
+  "problem-solving": {
+   "category": "soft",
+   "name": "Problem solving"
+  },
+  "process-improvement": {
+   "category": "business",
+   "name": "Process improvement"
+  },
+  "product-management": {
+   "category": "business",
+   "name": "Product management"
+  },
+  "program-management": {
+   "category": "business",
+   "name": "Program management"
+  },
+  "project-management": {
+   "category": "business",
+   "name": "Project management"
+  },
+  "python": {
+   "category": "programming",
+   "name": "Python"
+  },
+  "pytorch": {
+   "category": "ai",
+   "name": "PyTorch"
+  },
+  "quickbooks": {
+   "category": "finance",
+   "name": "QuickBooks"
+  },
+  "r": {
+   "category": "programming",
+   "name": "R"
+  },
+  "react": {
+   "category": "web",
+   "name": "React"
+  },
+  "recruiting": {
+   "category": "business",
+   "name": "Recruiting"
+  },
+  "redis": {
+   "category": "data",
+   "name": "Redis"
+  },
+  "rest-api": {
+   "category": "web",
+   "name": "REST APIs"
+  },
+  "risk-management": {
+   "category": "business",
+   "name": "Risk management"
+  },
+  "ruby": {
+   "category": "programming",
+   "name": "Ruby"
+  },
+  "rust": {
+   "category": "programming",
+   "name": "Rust"
+  },
+  "sales": {
+   "category": "business",
+   "name": "Sales"
+  },
+  "salesforce": {
+   "category": "tools",
+   "name": "Salesforce"
+  },
+  "sap": {
+   "category": "tools",
+   "name": "SAP"
+  },
+  "scala": {
+   "category": "programming",
+   "name": "Scala"
+  },
+  "scikit-learn": {
+   "category": "data",
+   "name": "scikit-learn"
+  },
+  "scrum": {
+   "category": "process",
+   "name": "Scrum"
+  },
+  "sdlc": {
+   "category": "process",
+   "name": "Software development life cycle"
+  },
+  "selenium": {
+   "category": "engineering",
+   "name": "Selenium"
+  },
+  "seo": {
+   "category": "marketing",
+   "name": "SEO"
+  },
+  "snowflake": {
+   "category": "data",
+   "name": "Snowflake"
+  },
+  "software-development": {
+   "category": "engineering",
+   "name": "Software development"
+  },
+  "spark": {
+   "category": "data",
+   "name": "Apache Spark"
+  },
+  "spring-boot": {
+   "category": "programming",
+   "name": "Spring Boot"
+  },
+  "sql": {
+   "category": "data",
+   "name": "SQL"
+  },
+  "sql-server": {
+   "category": "data",
+   "name": "SQL Server"
+  },
+  "stakeholder-management": {
+   "category": "business",
+   "name": "Stakeholder management"
+  },
+  "statistics": {
+   "category": "data",
+   "name": "Statistics"
+  },
+  "supply-chain": {
+   "category": "business",
+   "name": "Supply chain management"
+  },
+  "system-design": {
+   "category": "engineering",
+   "name": "System design"
+  },
+  "tableau": {
+   "category": "data",
+   "name": "Tableau"
+  },
+  "teamwork": {
+   "category": "soft",
+   "name": "Teamwork"
+  },
+  "technical-writing": {
+   "category": "business",
+   "name": "Technical writing"
+  },
+  "tensorflow": {
+   "category": "ai",
+   "name": "TensorFlow"
+  },
+  "terraform": {
+   "category": "cloud",
+   "name": "Terraform"
+  },
+  "time-management": {
+   "category": "soft",
+   "name": "Time management"
+  },
+  "typescript": {
+   "category": "programming",
+   "name": "TypeScript"
+  },
+  "unit-testing": {
+   "category": "engineering",
+   "name": "Unit testing"
+  },
+  "ux-design": {
+   "category": "design",
+   "name": "UX design"
+  },
+  "vba": {
+   "category": "programming",
+   "name": "VBA"
+  },
+  "vue": {
+   "category": "web",
+   "name": "Vue.js"
+  }
+ }
+}
