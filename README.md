@@ -152,9 +152,12 @@ starting with `Analyzer failed to load`.
 
 ## Use the real dataset
 
-1. Follow [data/README.md](data/README.md#real-sample-swap-in-when-you-have-a-kaggle-token)
-   to download the Kaggle files to `data/raw/` (git-ignored) and run
-   `python scripts/make_sample.py` (3,000 postings, seed 42).
+1. Download `postings.csv` from Kaggle, then run the standalone sampler. It
+   needs only plain Python 3.8+ (macOS's built-in `python3` works), with no pandas:
+   `python3 scripts/make_sample.py ~/Downloads/postings.csv`. It writes
+   `postings_sample.csv.gz` (3,000 postings, seed 42) and `sample_info.json`
+   next to the input file; move both into `data/`. Details:
+   [data/README.md](data/README.md#real-sample-swap-in-when-you-have-a-kaggle-token).
 2. Run `python pipeline/build.py` and check the dashboard. The demo banner
    disappears because `data/sample_info.json` now says `kaggle-sample`.
 3. Re-check `eval/phrase_judgments.json`. It was reviewed against the demo data.

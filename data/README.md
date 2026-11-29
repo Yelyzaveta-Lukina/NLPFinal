@@ -52,33 +52,51 @@ Source: "LinkedIn Job Postings (2023–2024)" by arshkon, Kaggle,
 https://www.kaggle.com/datasets/arshkon/linkedin-job-postings, licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-1. Create a Kaggle API token (Kaggle > Settings > API) and keep it out of git.
-2. Download once, locally (never on Netlify):
+1. Download `postings.csv` from the Kaggle dataset page in a browser (log in,
+   then **Download**), or with the Kaggle CLI:
 
    ```bash
    pip install kaggle
-   export KAGGLE_API_TOKEN=...   # or ~/.kaggle/access_token
+   export KAGGLE_API_TOKEN=...   # or ~/.kaggle/access_token; never commit it
    kaggle datasets download arshkon/linkedin-job-postings -p data/raw --unzip
    ```
 
-3. Build the sample (3,000 rows, `random_state=42`):
+2. Build the sample. `scripts/make_sample.py` is a **single standalone file**
+   that uses only the Python standard library (Python 3.8+; macOS's built-in
+   `python3` works). No pandas, no spaCy, no other repo files:
 
    ```bash
-   python scripts/make_sample.py
+   python3 scripts/make_sample.py ~/Downloads/postings.csv            # writes next to the input
+   python3 scripts/make_sample.py data/raw/postings.csv --out-dir data  # or straight into data/
    ```
 
-   This keeps the needed columns, drops rows without a title or description,
-   keeps descriptions of 300 to 15,000 characters, removes duplicates on
-   `(title, description)`, samples, removes URLs, emails and phone numbers,
-   and normalizes locations ("New York, New York" becomes "New York, NY").
-   It prints the row count after each step and writes `sample_info.json` with
-   `kind: "kaggle-sample"`. Copy the row counts into this README.
-4. Run `python pipeline/build.py`, check the dashboard, and commit only
-   `data/postings_sample.csv.gz`, `data/sample_info.json` and this README.
+   Options: `--n 3000`, `--seed 42`, `--out-dir DIR`, and `--companies PATH`
+   (only needed if `postings.csv` has no `company_name` column; by default it
+   looks for `companies/companies.csv` next to the input).
 
-Verified locally: `make_sample.py` ran on a 1,050-row stand-in file with 50
-planted duplicates. It removed the duplicates and wrote a 500-row sample. It
-has **not** been run on the real Kaggle file (not verified).
+   It reads the file twice so memory stays small. It keeps titled postings with
+   300–15,000-character descriptions, removes duplicates on
+   `(title, description)`, and picks 3,000 with `random.Random(42)`. In the
+   picked rows it removes URLs, emails and phone numbers (the same rules as
+   `pipeline/text_cleaning.py`, checked by `tests/test_make_sample.py`) and
+   normalizes locations ("New York, New York" becomes "New York, NY"). It writes
+   only the 10 columns the build needs, and `sample_info.json` with
+   `kind: "kaggle-sample"`, the row count after each step, and the input's
+   SHA-256.
+3. Move both files into `data/`, run `python pipeline/build.py`, check the
+   dashboard, and commit only `data/postings_sample.csv.gz`,
+   `data/sample_info.json` and this README (with the row counts copied in).
+
+Verified locally (not yet on the real Kaggle file):
+- `tests/test_make_sample.py` checks it uses only the standard library, runs
+  alone from an empty folder, filters, dedupes, scrubs, joins company names
+  from `companies.csv`, gives byte-identical output for the same seed, and
+  that `build.py` accepts the result.
+- On a 493 MB, 124,000-row stand-in file (multi-line quoted descriptions) it
+  took about 12 s and used under 40 MB of memory on Python 3.8 and 3.9, with
+  identical output: a 4.5 MB gzip.
+- The build then processed those 3,000 long postings in about 4 minutes, close
+  to the 5-minute budget. Re-measure on the real sample.
 
 ## License and attribution
 
