@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://job-skills-finder.example/schemas/analyzer_result.schema.json",
+  "title": "Browser analyzer result (worker -> page), not a site/data file",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string"
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "n_sentences": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "n_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tokens_top": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "w": {
+            "type": "string",
+            "minLength": 1
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "w",
+          "n"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "bigrams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "minLength": 1
+          },
+          "b": {
+            "type": "string",
+            "minLength": 1
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "n"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "titles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sentiment": {
+      "type": "object",
+      "properties": {
+        "compound": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "pos": {
+          "type": "number"
+        },
+        "neu": {
+          "type": "number"
+        },
+        "neg": {
+          "type": "number"
+        },
+        "label": {
+          "enum": [
+            "positive",
+            "neutral",
+            "negative"
+          ]
+        },
+        "n_sentences": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "compound",
+        "pos",
+        "neu",
+        "neg",
+        "label",
+        "n_sentences"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "text",
+    "truncated",
+    "n_sentences",
+    "n_tokens",
+    "tokens_top",
+    "bigrams",
+    "skills",
+    "titles",
+    "sentiment"
+  ],
+  "additionalProperties": false
+}

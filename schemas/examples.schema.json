@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://job-skills-finder.example/schemas/examples.schema.json",
+  "title": "site/data/examples.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "type": "string",
+        "pattern": "^examples/example-[0-9]+\\.html$"
+      },
+      "title": {
+        "type": "string"
+      },
+      "n_skills": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "n_entities": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "file",
+      "title",
+      "n_skills",
+      "n_entities"
+    ],
+    "additionalProperties": false
+  }
+}

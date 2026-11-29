@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://job-skills-finder.example/schemas/meta.schema.json",
+  "title": "Build metadata and data provenance",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "n_postings": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "n_postings_without_title_match": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "data_kind": {
+      "enum": [
+        "synthetic-demo",
+        "kaggle-sample",
+        "unknown"
+      ]
+    },
+    "data_label": {
+      "type": "string"
+    },
+    "data_note": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "const": "CC BY-SA 4.0"
+    },
+    "spacy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spacy_model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nltk_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "methods": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "generated_at",
+    "n_postings",
+    "n_postings_without_title_match",
+    "data_kind",
+    "data_label",
+    "data_note",
+    "source",
+    "license",
+    "spacy_version",
+    "spacy_model",
+    "nltk_version",
+    "methods"
+  ],
+  "additionalProperties": false
+}

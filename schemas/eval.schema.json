@@ -1,0 +1,802 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://job-skills-finder.example/schemas/eval.schema.json",
+  "title": "site/data/eval.json",
+  "type": "object",
+  "properties": {
+    "gold": {
+      "type": "object",
+      "properties": {
+        "n_examples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_entities": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "per_label": {
+          "type": "object",
+          "properties": {
+            "SKILL": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "JOB_TITLE": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ORG": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "GPE": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "SKILL",
+            "JOB_TITLE",
+            "ORG",
+            "GPE"
+          ],
+          "additionalProperties": false
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "n_examples",
+        "n_entities",
+        "per_label",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "spacy_ruler_before_ner": {
+      "type": "object",
+      "properties": {
+        "micro": {
+          "type": "object",
+          "properties": {
+            "p": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "r": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "f": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tp": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fp": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fn": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "p",
+            "r",
+            "f",
+            "tp",
+            "fp",
+            "fn"
+          ],
+          "additionalProperties": false
+        },
+        "per_label": {
+          "type": "object",
+          "properties": {
+            "SKILL": {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "f": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "tp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fn": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "p",
+                "r",
+                "f",
+                "tp",
+                "fp",
+                "fn"
+              ],
+              "additionalProperties": false
+            },
+            "JOB_TITLE": {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "f": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "tp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fn": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "p",
+                "r",
+                "f",
+                "tp",
+                "fp",
+                "fn"
+              ],
+              "additionalProperties": false
+            },
+            "ORG": {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "f": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "tp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fn": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "p",
+                "r",
+                "f",
+                "tp",
+                "fp",
+                "fn"
+              ],
+              "additionalProperties": false
+            },
+            "GPE": {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "f": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "tp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fn": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "p",
+                "r",
+                "f",
+                "tp",
+                "fp",
+                "fn"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "SKILL",
+            "JOB_TITLE",
+            "ORG",
+            "GPE"
+          ],
+          "additionalProperties": false
+        },
+        "scorer": {
+          "type": "object",
+          "properties": {
+            "ents_p": {
+              "type": "number"
+            },
+            "ents_r": {
+              "type": "number"
+            },
+            "ents_f": {
+              "type": "number"
+            },
+            "per_type": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "ents_p",
+            "ents_r",
+            "ents_f",
+            "per_type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "micro",
+        "per_label",
+        "scorer"
+      ],
+      "additionalProperties": false
+    },
+    "spacy_ruler_after_ner": {
+      "type": "object",
+      "properties": {
+        "micro": {
+          "type": "object",
+          "properties": {
+            "p": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "r": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "f": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tp": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fp": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fn": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "p",
+            "r",
+            "f",
+            "tp",
+            "fp",
+            "fn"
+          ],
+          "additionalProperties": false
+        },
+        "per_label": {
+          "type": "object",
+          "properties": {
+            "SKILL": {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "f": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "tp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fn": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "p",
+                "r",
+                "f",
+                "tp",
+                "fp",
+                "fn"
+              ],
+              "additionalProperties": false
+            },
+            "JOB_TITLE": {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "f": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "tp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fn": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "p",
+                "r",
+                "f",
+                "tp",
+                "fp",
+                "fn"
+              ],
+              "additionalProperties": false
+            },
+            "ORG": {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "f": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "tp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fn": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "p",
+                "r",
+                "f",
+                "tp",
+                "fp",
+                "fn"
+              ],
+              "additionalProperties": false
+            },
+            "GPE": {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "f": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "tp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fn": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "p",
+                "r",
+                "f",
+                "tp",
+                "fp",
+                "fn"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "SKILL",
+            "JOB_TITLE",
+            "ORG",
+            "GPE"
+          ],
+          "additionalProperties": false
+        },
+        "scorer": {
+          "type": "object",
+          "properties": {
+            "ents_p": {
+              "type": "number"
+            },
+            "ents_r": {
+              "type": "number"
+            },
+            "ents_f": {
+              "type": "number"
+            },
+            "per_type": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "ents_p",
+            "ents_r",
+            "ents_f",
+            "per_type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "micro",
+        "per_label",
+        "scorer"
+      ],
+      "additionalProperties": false
+    },
+    "browser_phrase_matcher": {
+      "type": "object",
+      "properties": {
+        "micro": {
+          "type": "object",
+          "properties": {
+            "p": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "r": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "f": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tp": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fp": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fn": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "p",
+            "r",
+            "f",
+            "tp",
+            "fp",
+            "fn"
+          ],
+          "additionalProperties": false
+        },
+        "per_label": {
+          "type": "object",
+          "properties": {
+            "SKILL": {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "f": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "tp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fn": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "p",
+                "r",
+                "f",
+                "tp",
+                "fp",
+                "fn"
+              ],
+              "additionalProperties": false
+            },
+            "JOB_TITLE": {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "r": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "f": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "tp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fp": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fn": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "p",
+                "r",
+                "f",
+                "tp",
+                "fp",
+                "fn"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "SKILL",
+            "JOB_TITLE"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "micro",
+        "per_label"
+      ],
+      "additionalProperties": false
+    },
+    "collocation_measures": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "precision_at_20": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "not_skill_phrases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "precision_at_20",
+          "n",
+          "not_skill_phrases"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "fp",
+              "fn"
+            ]
+          },
+          "label": {
+            "enum": [
+              "SKILL",
+              "JOB_TITLE",
+              "ORG",
+              "GPE"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "type",
+          "label",
+          "text",
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "model_card": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ner_f_ontonotes": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "ner_f_ontonotes",
+        "note"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "gold",
+    "spacy_ruler_before_ner",
+    "spacy_ruler_after_ner",
+    "browser_phrase_matcher",
+    "collocation_measures",
+    "errors",
+    "model_card"
+  ],
+  "additionalProperties": false
+}

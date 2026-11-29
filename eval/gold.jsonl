@@ -1,0 +1,40 @@
+{"id": 1, "text": "Microsoft is hiring a Data Analyst in Seattle, WA to build dashboards in Tableau and Power BI.", "entities": [[0, 9, "ORG"], [22, 34, "JOB_TITLE"], [38, 45, "GPE"], [73, 80, "SKILL"], [85, 93, "SKILL"]]}
+{"id": 2, "text": "3+ years of experience with Python and SQL is required.", "entities": [[28, 34, "SKILL"], [39, 42, "SKILL"]]}
+{"id": 3, "text": "Experience with AWS is a plus.", "entities": [[16, 19, "SKILL"]]}
+{"id": 4, "text": "Knowledge of Docker and Kubernetes preferred.", "entities": [[13, 19, "SKILL"], [24, 34, "SKILL"]]}
+{"id": 5, "text": "Join Capital One in McLean, Virginia or work remotely anywhere in the United States.", "entities": [[5, 16, "ORG"], [20, 26, "GPE"], [28, 36, "GPE"], [66, 83, "GPE"]]}
+{"id": 6, "text": "Google is looking for a Software Engineer with strong Java or C++ skills.", "entities": [[0, 6, "ORG"], [24, 41, "JOB_TITLE"], [54, 58, "SKILL"], [62, 65, "SKILL"]]}
+{"id": 7, "text": "You will design CI/CD pipelines with Jenkins and Terraform on Azure.", "entities": [[16, 21, "SKILL"], [37, 44, "SKILL"], [49, 58, "SKILL"], [62, 67, "SKILL"]]}
+{"id": 8, "text": "Our Senior Data Scientist applies machine learning and statistics to pricing problems.", "entities": [[4, 25, "JOB_TITLE"], [34, 50, "SKILL"], [55, 65, "SKILL"]]}
+{"id": 9, "text": "Familiarity with C# and .NET is a bonus.", "entities": [[17, 19, "SKILL"], [24, 28, "SKILL"]]}
+{"id": 10, "text": "Deloitte seeks a Project Manager in Chicago, Illinois with Agile and Scrum experience.", "entities": [[0, 8, "ORG"], [17, 32, "JOB_TITLE"], [36, 43, "GPE"], [45, 53, "GPE"], [59, 64, "SKILL"], [69, 74, "SKILL"]]}
+{"id": 11, "text": "Excel in a fast-paced environment and learn quickly.", "entities": []}
+{"id": 12, "text": "We spark innovation by giving every team member room to grow.", "entities": []}
+{"id": 13, "text": "Proficiency in Microsoft Excel and PowerPoint is essential for this Financial Analyst role.", "entities": [[15, 30, "SKILL"], [35, 45, "SKILL"], [68, 85, "JOB_TITLE"]]}
+{"id": 14, "text": "The Data Engineer will maintain Airflow DAGs and Spark jobs that load Snowflake.", "entities": [[4, 17, "JOB_TITLE"], [32, 39, "SKILL"], [49, 54, "SKILL"], [70, 79, "SKILL"]]}
+{"id": 15, "text": "Amazon is hiring DevOps Engineers in Austin, Texas.", "entities": [[0, 6, "ORG"], [17, 33, "JOB_TITLE"], [37, 43, "GPE"], [45, 50, "GPE"]]}
+{"id": 16, "text": "Strong communication and problem solving skills are a must.", "entities": [[7, 20, "SKILL"], [25, 40, "SKILL"]]}
+{"id": 17, "text": "Build REST APIs in Node.js and store data in PostgreSQL.", "entities": [[6, 15, "SKILL"], [19, 26, "SKILL"], [45, 55, "SKILL"]]}
+{"id": 18, "text": "Our clinic in Denver needs a Registered Nurse focused on patient care.", "entities": [[14, 20, "GPE"], [29, 45, "JOB_TITLE"], [57, 69, "SKILL"]]}
+{"id": 19, "text": "Work with Salesforce to manage the pipeline as our new Account Executive.", "entities": [[10, 20, "SKILL"], [55, 72, "JOB_TITLE"]]}
+{"id": 20, "text": "JPMorgan Chase is hiring a Business Analyst in New York.", "entities": [[0, 14, "ORG"], [27, 43, "JOB_TITLE"], [47, 55, "GPE"]]}
+{"id": 21, "text": "Experience with React, TypeScript and CSS is required for this Front-End Developer position.", "entities": [[16, 21, "SKILL"], [23, 33, "SKILL"], [38, 41, "SKILL"], [63, 82, "JOB_TITLE"]]}
+{"id": 22, "text": "Go above and beyond for our customers every day.", "entities": []}
+{"id": 23, "text": "We use Git for version control and Jira for planning.", "entities": [[7, 10, "SKILL"], [35, 39, "SKILL"]]}
+{"id": 24, "text": "Pfizer is seeking a Machine Learning Engineer with PyTorch and MLOps experience.", "entities": [[0, 6, "ORG"], [20, 45, "JOB_TITLE"], [51, 58, "SKILL"], [63, 68, "SKILL"]]}
+{"id": 25, "text": "The ideal candidate has project management and stakeholder management experience.", "entities": [[24, 42, "SKILL"], [47, 69, "SKILL"]]}
+{"id": 26, "text": "This UX Designer role in San Francisco requires Figma and user research.", "entities": [[5, 16, "JOB_TITLE"], [25, 38, "GPE"], [48, 53, "SKILL"], [58, 71, "SKILL"]]}
+{"id": 27, "text": "Exposure to natural language processing or computer vision is nice to have.", "entities": [[12, 39, "SKILL"], [43, 58, "SKILL"]]}
+{"id": 28, "text": "Accenture has openings for Cloud Engineers in Atlanta and Dallas.", "entities": [[0, 9, "ORG"], [27, 42, "JOB_TITLE"], [46, 53, "GPE"], [58, 64, "GPE"]]}
+{"id": 29, "text": "You will write ETL jobs and model data for the data warehouse.", "entities": [[15, 18, "SKILL"], [47, 61, "SKILL"]]}
+{"id": 30, "text": "Knowledge of HIPAA and electronic health records is required.", "entities": [[13, 18, "SKILL"], [23, 48, "SKILL"]]}
+{"id": 31, "text": "Target is hiring a Marketing Manager with SEO and content marketing experience in Minneapolis.", "entities": [[0, 6, "ORG"], [19, 36, "JOB_TITLE"], [42, 45, "SKILL"], [50, 67, "SKILL"], [82, 93, "GPE"]]}
+{"id": 32, "text": "We value teamwork, leadership and attention to detail.", "entities": [[9, 17, "SKILL"], [19, 29, "SKILL"], [34, 53, "SKILL"]]}
+{"id": 33, "text": "A Security Analyst at Booz Allen Hamilton monitors network security alerts.", "entities": [[2, 18, "JOB_TITLE"], [22, 41, "ORG"], [51, 67, "SKILL"]]}
+{"id": 34, "text": "Experience with R or SAS for statistical modeling is helpful.", "entities": [[16, 17, "SKILL"], [21, 24, "SKILL"]]}
+{"id": 35, "text": "Our Accountant uses QuickBooks and SAP daily.", "entities": [[4, 14, "JOB_TITLE"], [20, 30, "SKILL"], [35, 38, "SKILL"]]}
+{"id": 36, "text": "Rust-colored uniforms are provided to warehouse staff.", "entities": []}
+{"id": 37, "text": "IBM offers remote roles across Canada and the United States.", "entities": [[0, 3, "ORG"], [31, 37, "GPE"], [42, 59, "GPE"]]}
+{"id": 38, "text": "Hands-on Kafka and Redis experience is a strong plus for the Backend Developer.", "entities": [[9, 14, "SKILL"], [19, 24, "SKILL"], [61, 78, "JOB_TITLE"]]}
+{"id": 39, "text": "Walmart needs a Supply Chain Analyst skilled in forecasting and SQL.", "entities": [[0, 7, "ORG"], [16, 36, "JOB_TITLE"], [48, 59, "SKILL"], [64, 67, "SKILL"]]}
+{"id": 40, "text": "Use Google Analytics and HubSpot to track campaigns.", "entities": [[4, 20, "SKILL"], [25, 32, "SKILL"]]}

@@ -1,0 +1,44 @@
+# Hand-labelled reference set (eval-analyst). One posting snippet per line.
+# Markup: [text|LABEL]. Labels: SKILL, JOB_TITLE, ORG (company), GPE (city/state/country).
+# Written by hand, independent of scripts/make_demo_sample.py templates, with deliberately
+# hard cases (ambiguous words, unknown companies, skills NER confuses). Lines starting with # are ignored.
+[Microsoft|ORG] is hiring a [Data Analyst|JOB_TITLE] in [Seattle|GPE], WA to build dashboards in [Tableau|SKILL] and [Power BI|SKILL].
+3+ years of experience with [Python|SKILL] and [SQL|SKILL] is required.
+Experience with [AWS|SKILL] is a plus.
+Knowledge of [Docker|SKILL] and [Kubernetes|SKILL] preferred.
+Join [Capital One|ORG] in [McLean|GPE], [Virginia|GPE] or work remotely anywhere in [the United States|GPE].
+[Google|ORG] is looking for a [Software Engineer|JOB_TITLE] with strong [Java|SKILL] or [C++|SKILL] skills.
+You will design [CI/CD|SKILL] pipelines with [Jenkins|SKILL] and [Terraform|SKILL] on [Azure|SKILL].
+Our [Senior Data Scientist|JOB_TITLE] applies [machine learning|SKILL] and [statistics|SKILL] to pricing problems.
+Familiarity with [C#|SKILL] and [.NET|SKILL] is a bonus.
+[Deloitte|ORG] seeks a [Project Manager|JOB_TITLE] in [Chicago|GPE], [Illinois|GPE] with [Agile|SKILL] and [Scrum|SKILL] experience.
+Excel in a fast-paced environment and learn quickly.
+We spark innovation by giving every team member room to grow.
+Proficiency in [Microsoft Excel|SKILL] and [PowerPoint|SKILL] is essential for this [Financial Analyst|JOB_TITLE] role.
+The [Data Engineer|JOB_TITLE] will maintain [Airflow|SKILL] DAGs and [Spark|SKILL] jobs that load [Snowflake|SKILL].
+[Amazon|ORG] is hiring [DevOps Engineers|JOB_TITLE] in [Austin|GPE], [Texas|GPE].
+Strong [communication|SKILL] and [problem solving|SKILL] skills are a must.
+Build [REST APIs|SKILL] in [Node.js|SKILL] and store data in [PostgreSQL|SKILL].
+Our clinic in [Denver|GPE] needs a [Registered Nurse|JOB_TITLE] focused on [patient care|SKILL].
+Work with [Salesforce|SKILL] to manage the pipeline as our new [Account Executive|JOB_TITLE].
+[JPMorgan Chase|ORG] is hiring a [Business Analyst|JOB_TITLE] in [New York|GPE].
+Experience with [React|SKILL], [TypeScript|SKILL] and [CSS|SKILL] is required for this [Front-End Developer|JOB_TITLE] position.
+Go above and beyond for our customers every day.
+We use [Git|SKILL] for version control and [Jira|SKILL] for planning.
+[Pfizer|ORG] is seeking a [Machine Learning Engineer|JOB_TITLE] with [PyTorch|SKILL] and [MLOps|SKILL] experience.
+The ideal candidate has [project management|SKILL] and [stakeholder management|SKILL] experience.
+This [UX Designer|JOB_TITLE] role in [San Francisco|GPE] requires [Figma|SKILL] and [user research|SKILL].
+Exposure to [natural language processing|SKILL] or [computer vision|SKILL] is nice to have.
+[Accenture|ORG] has openings for [Cloud Engineers|JOB_TITLE] in [Atlanta|GPE] and [Dallas|GPE].
+You will write [ETL|SKILL] jobs and model data for the [data warehouse|SKILL].
+Knowledge of [HIPAA|SKILL] and [electronic health records|SKILL] is required.
+[Target|ORG] is hiring a [Marketing Manager|JOB_TITLE] with [SEO|SKILL] and [content marketing|SKILL] experience in [Minneapolis|GPE].
+We value [teamwork|SKILL], [leadership|SKILL] and [attention to detail|SKILL].
+A [Security Analyst|JOB_TITLE] at [Booz Allen Hamilton|ORG] monitors [network security|SKILL] alerts.
+Experience with [R|SKILL] or [SAS|SKILL] for statistical modeling is helpful.
+Our [Accountant|JOB_TITLE] uses [QuickBooks|SKILL] and [SAP|SKILL] daily.
+Rust-colored uniforms are provided to warehouse staff.
+[IBM|ORG] offers remote roles across [Canada|GPE] and [the United States|GPE].
+Hands-on [Kafka|SKILL] and [Redis|SKILL] experience is a strong plus for the [Backend Developer|JOB_TITLE].
+[Walmart|ORG] needs a [Supply Chain Analyst|JOB_TITLE] skilled in [forecasting|SKILL] and [SQL|SKILL].
+Use [Google Analytics|SKILL] and [HubSpot|SKILL] to track campaigns.

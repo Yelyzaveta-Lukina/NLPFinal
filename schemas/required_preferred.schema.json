@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://job-skills-finder.example/schemas/required_preferred.schema.json",
+  "title": "site/data/required_preferred.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "n_mentions": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "required_pct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "preferred_pct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "unspecified_pct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "n_mentions",
+      "required_pct",
+      "preferred_pct",
+      "unspecified_pct"
+    ],
+    "additionalProperties": false
+  }
+}

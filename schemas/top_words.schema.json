@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://job-skills-finder.example/schemas/top_words.schema.json",
+  "title": "site/data/top_words.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "w": {
+        "type": "string",
+        "pattern": "^[a-z]+$"
+      },
+      "n_postings": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "pct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "required": [
+      "w",
+      "n_postings",
+      "pct"
+    ],
+    "additionalProperties": false
+  }
+}

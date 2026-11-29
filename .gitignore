@@ -13,6 +13,7 @@ site/data/
 site/patterns/
 site/nltk_data.zip
 site/examples/
+site/py/
 
 # Python
 __pycache__/

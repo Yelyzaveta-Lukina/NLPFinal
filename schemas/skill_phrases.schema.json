@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://job-skills-finder.example/schemas/skill_phrases.schema.json",
+  "title": "site/data/skill_phrases.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "phrase": {
+        "type": "string",
+        "minLength": 1
+      },
+      "n": {
+        "enum": [
+          2,
+          3
+        ]
+      },
+      "measure": {
+        "const": "likelihood_ratio"
+      },
+      "score": {
+        "type": "number"
+      },
+      "freq": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "known_skill": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "phrase",
+      "n",
+      "measure",
+      "score",
+      "freq",
+      "known_skill"
+    ],
+    "additionalProperties": false
+  }
+}
