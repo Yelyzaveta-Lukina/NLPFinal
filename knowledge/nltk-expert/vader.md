@@ -14,7 +14,7 @@ ss = sid.polarity_scores(sentence)
 - Data package: **`vader_lexicon`** (~92 KB zip, goes in `nltk_data/sentiment/`).
   (Not named on the howto page; verified locally.)
 
-Verified locally (NLTK 3.10.4):
+Verified locally (identical scores on NLTK 3.9.4 and 3.10.4):
 
 ```text
 'Great benefits and a supportive team!'                   -> compound 0.8478

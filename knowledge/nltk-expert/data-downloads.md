@@ -27,17 +27,18 @@ Recommended system locations: `C:\nltk_data` (Windows),
 
 ## Packages this project needs
 
-| Package | Folder | Zip size (measured) |
-|---|---|---|
-| `punkt_tab` | `tokenizers/` | ~4.2 MB (all languages; browser only needs `english/`) |
-| `stopwords` | `corpora/` | ~40 KB |
-| `vader_lexicon` (optional) | `sentiment/` | ~92 KB |
+Already **vendored** in the repo as English-only zips (`nltk_data/README.md`):
 
-```bash
-python -m nltk.downloader -d ./nltk_data punkt_tab stopwords
-```
+| Package | Repo file | Size | Full download |
+|---|---|---|---|
+| `punkt_tab` | `nltk_data/tokenizers/punkt_tab.zip` (`english/` only) | 103 KB | ~4.3 MB, all languages |
+| `stopwords` | `nltk_data/corpora/stopwords.zip` (`english` only) | 1 KB | ~38 KB |
+| `vader_lexicon` | `nltk_data/sentiment/vader_lexicon.zip` (unchanged, MIT) | 90 KB | same |
 
-## Gotcha (NLTK 3.10.x, found locally)
+Only to rebuild them: `python -m nltk.downloader -d /tmp/nd punkt_tab stopwords vader_lexicon`,
+then re-zip the English parts.
+
+## Gotcha (only if upgrading to NLTK 3.10.x, found locally)
 
 Downloads through an HTTP proxy are refused ("Security Violation … refusing a
 proxied fetch") unless `NLTK_ALLOW_PROXIED_URLOPEN=1` is set. Vendor the small

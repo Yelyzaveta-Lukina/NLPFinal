@@ -59,7 +59,7 @@ Don't set `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` in this repo: it overrides every ch
 
 All notes were fetched in Nov 2026. Each note names its source URL at the top.
 Anything not taken from an official page is marked **project rule** or
-**verified locally** (we ran it on Python 3.13, NLTK 3.10.4, spaCy 3.8.18).
+**verified locally** (we ran it with spaCy 3.8.18 and NLTK 3.9.4 on Python 3.12, plus NLTK 3.10.4 on Python 3.13).
 
 ## How "read your knowledge first" is enforced
 

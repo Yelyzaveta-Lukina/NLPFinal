@@ -16,7 +16,13 @@ on Netlify**.
 - **Never:** Netlify Functions, Edge Functions, servers, outside APIs, or spaCy
   in the browser (Pyodide can't run it). Python runs only in the build.
 
-Details: `docs/05-netlify-architecture.md`.
+Pinned versions (do not change one side alone): `requirements.txt` —
+`spacy==3.8.18`, `nltk==3.9.4` (= Pyodide's built-in NLTK), `pandas==3.0.*`,
+`jsonschema==4.26.*`, `en_core_web_sm` 3.8.0 wheel. NLTK data is vendored
+English-only in `nltk_data/` — never call `nltk.download()`.
+Pyodide is pinned to `v314.0.8`.
+
+Details: `docs/05-netlify-architecture.md`. Decisions: `docs/decisions.md`.
 
 ## The team (project subagents in `.claude/agents/`)
 

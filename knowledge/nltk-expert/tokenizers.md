@@ -40,7 +40,7 @@ Source: https://www.nltk.org/api/nltk.tokenize.html
 [(0, 4), (5, 12), (13, 17), ...]
 ```
 
-## Project notes (verified locally, NLTK 3.10.4)
+## Project notes (verified locally; identical on NLTK 3.9.4 and 3.10.4)
 
 - `word_tokenize("Experience with C++, C#, .NET, Node.js and CI/CD.")` →
   `['Experience', 'with', 'C++', ',', 'C', '#', ',', '.NET', ',', 'Node.js', 'and', 'CI/CD', '.']`

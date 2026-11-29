@@ -99,9 +99,10 @@ import nltk; nltk.data.path.insert(0, "/home/pyodide/nltk_data")
   seconds; cache it and show a loading state. Run it in a **module** Web Worker
   (`new Worker(url, { type: "module" })`) so the UI doesn't freeze — current
   Pyodide no longer supports classic `importScripts()` workers.
-- Version note: build uses NLTK 3.10.x, browser uses 3.9.4 — the APIs we use
-  (`word_tokenize`, `stopwords`, `FreqDist`, collocations) are the same. Pin
-  `nltk==3.9.4` in `requirements.txt` too if the team wants identical output.
+- Version: the build pins `nltk==3.9.4`, the same version Pyodide ships, so
+  build-time and in-browser results are identical (decision in `docs/decisions.md`).
+- NLTK needs its `regex` dependency in Pyodide; `loadPackage("nltk")` pulls it in
+  automatically (verified from the official `pyodide-lock.json`).
 
 ## 3. Recommended architecture
 
@@ -163,12 +164,11 @@ Python NLP, which matches the assignment wording best.
 
 ```toml
 [build]
-  command = "python -m nltk.downloader -d ./nltk_data punkt_tab stopwords && python pipeline/build.py"
+  command = "python pipeline/build.py"
   publish = "site"
 
 [build.environment]
   PYTHON_VERSION = "3.12"
-  NLTK_DATA = "/opt/build/repo/nltk_data"
 
 [[headers]]
   for = "/data/*"
@@ -176,22 +176,27 @@ Python NLP, which matches the assignment wording best.
     Cache-Control = "public, max-age=3600"
 ```
 
-(Or vendor `nltk_data/` into the repo and drop the downloader step — this also
-avoids NLTK 3.10's proxy refusal noted in [02-nltk.md](02-nltk.md).
-`/opt/build/repo` is Netlify's checkout path; alternatively set
-`nltk.data.path` inside `build.py` relative to `__file__`.)
+`nltk_data/` (English-only stopwords, punkt_tab, VADER zips, ~195 KB) is
+**vendored in the repo**, so the build downloads nothing; `build.py` sets
+`nltk.data.path` relative to its own file and copies the folder into
+`site/nltk_data.zip` for the browser. Don't add `netlify.toml` until
+`pipeline/build.py` exists, or the first deploy will fail.
 
-`requirements.txt`:
+`requirements.txt` (committed at the repo root):
 
 ```text
-spacy==3.8.*
-nltk==3.10.*
-pandas
+spacy==3.8.18
+nltk==3.9.4
+pandas==3.0.*
+jsonschema==4.26.*
 en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
 ```
 
-Before pushing, pin the Python version to one spaCy 3.8 publishes wheels for
-(3.12 is safe; we verified 3.13 locally). Test with the Netlify CLI:
+This is the repo's actual `requirements.txt` (single source of truth), verified
+to install in ~20 s and run on Python 3.12.
+
+spaCy 3.8.18 publishes Linux wheels for CPython 3.10–3.15 (`manylinux_2_28`,
+fine on Ubuntu 24.04), so `PYTHON_VERSION = "3.12"` is safe. Test with the Netlify CLI:
 `npx netlify-cli build` reproduces the build locally.
 
 ## Sources

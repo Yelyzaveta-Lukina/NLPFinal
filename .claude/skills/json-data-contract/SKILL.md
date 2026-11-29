@@ -17,6 +17,6 @@ Standing rules for this project. The owner sets the standard and reviews others'
 - Every file has a schema in `schemas/<name>.schema.json` (Draft 2020-12); the build validates all outputs and fails on any error.
 - Encoding: `json.dumps(obj, ensure_ascii=False, separators=(",", ":"), sort_keys=True, allow_nan=False)`.
 - `meta.json.schema_version` is bumped on any breaking change; frontend checks it.
-- Analyzer result (worker → page): `{tokens_top:[{w,n}], bigrams:[{a,b,score}], skills:[{id,start,end}], titles:[{id,start,end}]}` with character offsets.
+- Analyzer result (worker → page): `{tokens_top:[{w,n}], bigrams:[{a,b}], skills:[{id,start,end}], titles:[{id,start,end}]}` with character offsets.
 - Size budget: `site/data/` < 1 MB total.
 - Changes need orchestrator sign-off and updates to schemas, tests and frontend in the same PR.

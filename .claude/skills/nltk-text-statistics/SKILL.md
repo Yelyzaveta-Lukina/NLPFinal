@@ -1,6 +1,6 @@
 ---
 name: nltk-text-statistics
-description: "How this project uses NLTK: word_tokenize/punkt_tab, stopwords plus job-ad boilerplate, FreqDist document frequency, ConditionalFreqDist per title, bigram/trigram collocations with likelihood ratio, vendored nltk_data, and the NLTK 3.10 vs Pyodide 3.9.4 split. Use for any NLTK code or question."
+description: "How this project uses NLTK: word_tokenize/punkt_tab, stopwords plus job-ad boilerplate, FreqDist document frequency, ConditionalFreqDist per title, bigram/trigram collocations with likelihood ratio, vendored nltk_data, and the nltk==3.9.4 pin that matches Pyodide. Use for any NLTK code or question."
 user-invocable: false
 metadata:
   roster-id: S2
@@ -17,7 +17,7 @@ Standing rules for this project. The owner sets the standard and reviews others'
 - Stopwords: `set(stopwords.words("english"))` (198 words) **plus** the project boilerplate list (experience, team, opportunity, EEO phrases...).
 - "In-demand" = **document frequency**: one `set` of skills per posting into `FreqDist`; report % of postings.
 - Per title: `ConditionalFreqDist((title_id, skill_id) ...)`.
-- Collocations: `BigramCollocationFinder.from_words(tokens)` → `apply_freq_filter(5)` → word/ngram filters → `nbest(BigramAssocMeasures.likelihood_ratio, 50)`. PMI only after a frequency filter (it over-rewards rare pairs).
-- Data: load from vendored `nltk_data/` via `nltk.data.path.insert(0, ...)`; never `nltk.download()` in build or browser. NLTK 3.10 refuses proxied downloads unless `NLTK_ALLOW_PROXIED_URLOPEN=1`.
-- Browser: Pyodide ships **NLTK 3.9.4**; use only APIs present in both versions.
+- Collocations: `BigramCollocationFinder.from_documents(sentences)` (one lowercase alphabetic token list **per sentence**, stopwords still in) → `apply_freq_filter(5)` → `apply_word_filter(lambda w: w in STOP)` → `nbest(BigramAssocMeasures.likelihood_ratio, 50)`. Never remove stopwords before pairing (creates fake pairs like "learning project") and never concatenate postings into one stream (creates cross-posting pairs). PMI only after a frequency filter (it over-rewards rare pairs).
+- Data: load from the vendored, English-only `nltk_data/` zips via `nltk.data.path.insert(0, ...)`; never `nltk.download()` in build or browser.
+- Version: **`nltk==3.9.4` everywhere** — the build pins the version Pyodide ships, so build and browser give identical results. Don't upgrade one side alone (3.10 also refuses proxied downloads unless `NLTK_ALLOW_PROXIED_URLOPEN=1`).
 - References: `knowledge/nltk-expert/`, `docs/02-nltk.md`.

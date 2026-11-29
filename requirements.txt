@@ -1,0 +1,8 @@
+# Build-time dependencies (Netlify runs `pip install -r requirements.txt` automatically).
+# Verified to install and run on Python 3.12 (Netlify PYTHON_VERSION) — Nov 2026.
+# nltk is pinned to 3.9.4 = the version Pyodide ships, so build and browser match.
+spacy==3.8.18
+nltk==3.9.4
+pandas==3.0.*
+jsonschema==4.26.*
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

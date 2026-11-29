@@ -62,8 +62,8 @@ Python 3.12, type hints, packaging, virtual environments, readable modules.
 ### S2. NLTK
 `word_tokenize`/`punkt_tab`, `stopwords`, `MWETokenizer`, `FreqDist`,
 `ConditionalFreqDist`, bigram/trigram collocation finders and measures
-(likelihood ratio, PMI), managing `nltk_data`, and version differences
-between NLTK 3.10 (build) and 3.9.4 (Pyodide).
+(likelihood ratio, PMI), managing the vendored `nltk_data`, and the
+`nltk==3.9.4` pin shared by the build and Pyodide.
 **Used by:** `nltk`, `pyodide`, `pipeline`, `eval`
 
 ### S3. spaCy

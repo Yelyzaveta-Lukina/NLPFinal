@@ -29,11 +29,14 @@ needed for us.
 
 ## Project recipe — NLTK data
 
-Build step creates `site/nltk_data.zip` containing only:
+The repo vendors `nltk_data/` (see `nltk_data/README.md`); the build zips it
+into `site/nltk_data.zip`. Its layout keeps NLTK's own zips **zipped** — NLTK
+reads them directly (`nltk.data.find` searches zip files; verified locally):
 
 ```text
-corpora/stopwords/english
-tokenizers/punkt_tab/english/...
+corpora/stopwords.zip        stopwords/english + README      1 KB
+tokenizers/punkt_tab.zip     punkt_tab/english/ + README   103 KB
+sentiment/vader_lexicon.zip  (optional)                     90 KB
 ```
 
 Worker init:

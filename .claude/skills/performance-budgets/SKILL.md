@@ -17,7 +17,7 @@ Standing rules for this project. The owner sets the standard and reviews others'
 |---|---|
 | Netlify build total | < 5 min (spaCy ~37 postings/s → 3,000 postings ≈ 1.5 min) |
 | `site/data/` total | < 1 MB |
-| `nltk_data.zip` | English `punkt_tab` + `stopwords` only (full punkt_tab zip is ~4.2 MB) |
+| `nltk_data.zip` | the vendored English-only `nltk_data/` (~195 KB; full punkt_tab alone is ~4.3 MB) |
 | Dashboard first paint | no Pyodide needed; JSON only |
 | Pyodide ready | measure and show progress; load only when the analyzer tab opens |
 

@@ -17,7 +17,9 @@ Source: https://pyodide.org/en/stable/usage/packages-in-pyodide.html (version 31
 Open request to add spaCy: https://github.com/pyodide/pyodide-recipes/issues/179
 (since 2020; only hand-built experimental wheels exist). Do not depend on it.
 
-Version skew: build uses NLTK 3.10.x, browser uses 3.9.4. The APIs we use
-(`word_tokenize`, `stopwords`, `FreqDist`, collocations) are identical. The
-3.10 proxy-download guard doesn't matter in the browser because we never call
-`nltk.download()` there.
+No version skew: the build pins `nltk==3.9.4`, the same version as Pyodide's
+built-in package. In Pyodide, NLTK depends on `regex` (official
+`pyodide-lock.json`); `loadPackage("nltk")` loads it automatically. Verified
+locally: `import nltk` fails with `ModuleNotFoundError: No module named 'regex'`
+if the NLTK wheel is copied in by hand. More detail:
+`knowledge/nltk-expert/pyodide-notes.md`.

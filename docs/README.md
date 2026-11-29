@@ -5,8 +5,9 @@ build it. The app reads job postings and shows **the most in-demand skills,
 common skill phrases, and the companies, locations and job titles mentioned**,
 using **both NLTK and spaCy**, deployed on **Netlify**.
 
-Research date: November 2026. Code snippets were run locally on Python 3.13
-with NLTK 3.10.4, spaCy 3.8.18 and `en_core_web_sm` 3.8.0.
+Research date: November 2026. Code snippets were run locally with spaCy 3.8.18,
+`en_core_web_sm` 3.8.0, and NLTK 3.9.4 on Python 3.12 (the versions the build
+uses — see `requirements.txt`); earlier checks also used NLTK 3.10.4 on Python 3.13.
 
 ## Index
 
@@ -53,8 +54,12 @@ skills in `.claude/skills/` and official-doc knowledge in `knowledge/`. See
 - `pip install en_core_web_sm` fails — install the model from its GitHub
   release wheel URL in `requirements.txt`.
 - NLTK ≥ 3.8.2 needs `punkt_tab`, not `punkt`.
-- NLTK 3.10.x refuses `nltk.download()` through an HTTP proxy unless
-  `NLTK_ALLOW_PROXIED_URLOPEN=1` — vendor `nltk_data/` to avoid it.
+- NLTK is pinned to **3.9.4** (= Pyodide's version). English-only NLTK data is
+  vendored in `nltk_data/` (~195 KB zips), so nothing is downloaded. (NLTK 3.10.x
+  would also refuse downloads through an HTTP proxy.)
+- Collocations: build bigrams **per sentence** (`from_documents`) and remove
+  stopwords **after** pairing, or you get fake pairs like `('learning', 'project')`.
+- `en_core_web_sm` lemmatizes `data` → `datum`; lemmatize only head words.
 - Statistical NER labels skills as companies/people (`SQL`→ORG, `Docker`→PERSON,
   `Java`→PERSON). The EntityRuler must run before `ner`.
 - spaCy splits `C#` and `CI/CD` into several tokens (`C++`, `.NET`, `Node.js`

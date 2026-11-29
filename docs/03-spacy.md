@@ -16,10 +16,15 @@ GitHub release wheel directly in `requirements.txt` so Netlify's automatic
 `pip install -r requirements.txt` gets it — no `python -m spacy download` step:
 
 ```text
-spacy==3.8.*
-nltk==3.10.*
+spacy==3.8.18
+nltk==3.9.4
+pandas==3.0.*
+jsonschema==4.26.*
 en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
 ```
+
+This is the repo's actual `requirements.txt` (single source of truth), verified
+to install in ~20 s and run on Python 3.12.
 
 Model choice:
 
@@ -147,8 +152,15 @@ candidate.
 ```python
 def clean_chunk(chunk):
     toks = [t for t in chunk if t.pos_ not in {"DET", "PRON"} and not t.is_stop]
-    return " ".join(t.lemma_.lower() for t in toks)
+    if not toks:
+        return ""
+    # lemmatize only the head word: en_core_web_sm turns "data" into "datum"
+    return " ".join([t.lower_ for t in toks[:-1]] + [toks[-1].lemma_.lower()])
 ```
+
+Also split coordinated chunks on `cc` tokens ("machine learning and data
+visualization tools" is one chunk). The full, verified recipe is in
+`knowledge/spacy-expert/noun-chunks.md`.
 
 ## 7. Dependency parsing — requirement context
 

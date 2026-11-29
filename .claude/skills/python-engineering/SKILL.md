@@ -17,7 +17,7 @@ Standing rules for this project. The owner sets the standard and reviews others'
 - Layout: `pipeline/` (build code), `analyzer/` (browser-safe Python for Pyodide), `tests/`.
 - Small pure functions with type hints and docstrings; I/O only at the edges (`build.py`).
 - Deterministic output: sort collections, fixed seeds, no wall-clock values in data except `meta.json.generated_at`.
-- Dependencies only via `requirements.txt` with pinned majors (`spacy==3.8.*`, `nltk==3.10.*`). No new dependency without orchestrator approval.
+- Dependencies only via the root `requirements.txt` (`spacy==3.8.18`, `nltk==3.9.4` to match Pyodide, `pandas==3.0.*`, `jsonschema==4.26.*`, model wheel URL). No new dependency or version change without orchestrator approval.
 - Never download at runtime: `nltk_data/` is vendored, the spaCy model comes from its wheel URL.
 - Fail loudly: raise, and let `build.py` exit non-zero.
 - Format with `ruff format`-compatible style; keep functions under ~40 lines.

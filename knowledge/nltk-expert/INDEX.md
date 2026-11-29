@@ -1,7 +1,7 @@
 # Knowledge: nltk-expert
 
 Read every file below before answering. Notes are taken from the official NLTK
-documentation (nltk.org), fetched Nov 2026, plus checks we ran locally on NLTK 3.10.4.
+documentation (nltk.org), fetched Nov 2026, plus checks we ran locally on NLTK 3.9.4 (Python 3.12, the pinned build version = Pyodide's) and 3.10.4.
 Project context lives in `docs/02-nltk.md`.
 
 | File | Topic | Source |

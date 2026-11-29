@@ -17,12 +17,12 @@ Sources (fetched Nov 2026, Pyodide docs version **314.0.8**):
 - `nltk.data` module: https://www.nltk.org/api/nltk.data.html
 
 "Verified locally" = we ran it in Pyodide 314.0.8 under Node 22 (npm
-`pyodide@314.0.8`) or in CPython 3.13 with NLTK 3.10.4, Nov 2026.
+`pyodide@314.0.8`) or in CPython (NLTK 3.9.4 on Python 3.12, 3.10.4 on 3.13), Nov 2026.
 
 ## 1. Which NLTK you get
 
-- NLTK is a **built-in Pyodide package**: version **3.9.4** (our build uses
-  3.10.x). Everything this project uses — `word_tokenize`, `stopwords`,
+- NLTK is a **built-in Pyodide package**: version **3.9.4**. The build pins the
+  same `nltk==3.9.4`, so results match exactly. Everything this project uses — `word_tokenize`, `stopwords`,
   `FreqDist`, `ConditionalFreqDist`, `BigramCollocationFinder`, measures, VADER —
   exists in both.
 - From the official `pyodide-lock.json` (verified locally): `nltk 3.9.4`,
@@ -90,6 +90,7 @@ nltk_data/
   sentiment/vader_lexicon.zip  (optional, as distributed)       90 KB
 ```
 
+These are exactly the files vendored in the repo's `nltk_data/` folder.
 Bundled together as `site/nltk_data.zip`: **≈ 196 KB** (versus ~4.2 MB for the
 full all-languages `punkt_tab.zip`).
 
@@ -161,7 +162,7 @@ Measured locally (npm `pyodide@314.0.8`, uncompressed sizes):
 import json, nltk
 nltk.data.path.insert(0, "/home/pyodide/nltk_data")
 from nltk.corpus import stopwords
-from nltk.tokenize import word_tokenize
+from nltk.tokenize import sent_tokenize, word_tokenize
 from nltk import FreqDist
 from nltk.collocations import BigramCollocationFinder, BigramAssocMeasures
 
@@ -169,18 +170,18 @@ STOP = set(stopwords.words("english")) | BOILERPLATE     # same list as the buil
 
 def analyze(text: str) -> str:
     text = text[:20000]                                   # input cap
-    tokens = [t.lower() for t in word_tokenize(text) if t.isalpha()]
-    words = [t for t in tokens if t not in STOP]          # for FreqDist only
-    finder = BigramCollocationFinder.from_words(tokens)   # keep stopwords as gaps...
+    sents = [[t.lower() for t in word_tokenize(s) if t.isalpha()] for s in sent_tokenize(text)]
+    words = [t for s in sents for t in s if t not in STOP]   # for FreqDist only
+    finder = BigramCollocationFinder.from_documents(sents)   # stopwords kept as gaps, no cross-sentence pairs
     finder.apply_freq_filter(2)                           # one posting is short: 2, not 5
-    finder.apply_word_filter(lambda w: w in STOP)         # ...then drop pairs containing them
+    finder.apply_word_filter(lambda w: w in STOP)         # drop pairs containing stopwords
     return json.dumps({
         "tokens_top": [{"w": w, "n": n} for w, n in FreqDist(words).most_common(20)],
         "bigrams": [{"a": a, "b": b} for a, b in finder.nbest(BigramAssocMeasures.likelihood_ratio, 10)],
     })
 ```
 
-- **Build bigrams on the unfiltered tokens, then `apply_word_filter`.** Verified
+- **Build bigrams per sentence on the unfiltered tokens, then `apply_word_filter`.** Verified
   locally: removing stopwords first made "machine learning **and** project
   management" yield a fake pair `('learning', 'project')`. With the filter
   applied afterwards, the same text gives only `('machine', 'learning')` and
