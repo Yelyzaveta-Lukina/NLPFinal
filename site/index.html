@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Posting Skills Finder</title>
+  <meta name="description" content="See which skills job postings ask for most — found with spaCy, counted with NLTK.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/chart-4.6.2.umd.min.js" defer></script>
+  <script type="module" src="js/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">Job Posting Skills Finder</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#analyze">Analyze your posting</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro">
+      <h1>Which skills do job postings ask for?</h1>
+      <p class="tagline">See which skills job postings ask for most — found with spaCy, counted with NLTK.</p>
+      <div id="demo-banner" class="banner" role="note" hidden></div>
+      <div id="load-error" class="banner error" role="alert" hidden></div>
+      <p class="legend" id="legend">
+        How to read this page:
+        <span class="badge nltk">NLTK</span> counted or scored with NLTK ·
+        <span class="badge spacy">spaCy</span> found with spaCy ·
+        <span class="badge both">spaCy + NLTK</span> found with spaCy, counted with NLTK.
+      </p>
+      <dl class="summary" id="summary" aria-live="polite">
+        <div><dt>Postings analyzed</dt><dd id="sum-n">…</dd></div>
+        <div><dt>Different skills found</dt><dd id="sum-skills">…</dd></div>
+        <div><dt>Average tone (VADER)</dt><dd id="sum-tone">…</dd></div>
+      </dl>
+    </section>
+
+    <section id="dashboard" aria-labelledby="dash-h">
+      <h2 id="dash-h" class="visually-hidden">Dashboard</h2>
+      <div class="grid">
+        <article class="card wide" id="card-skills" aria-labelledby="h-skills">
+          <header><h3 id="h-skills">Most in-demand skills</h3><span class="badge both">spaCy + NLTK</span></header>
+          <p class="method">spaCy's EntityRuler finds skills in each posting; NLTK's <code>FreqDist</code> counts how many postings mention each one.</p>
+          <label class="filter">Job title
+            <select id="skills-title"><option value="">All job titles</option></select>
+          </label>
+          <p class="sub" id="skills-sub"></p>
+          <div class="chart tall"><canvas id="chart-skills" role="img" aria-label="Loading chart"></canvas></div>
+          <details><summary>Show the numbers</summary><div id="table-skills" class="table-wrap"></div></details>
+        </article>
+
+        <article class="card" id="card-phrases" aria-labelledby="h-phrases">
+          <header><h3 id="h-phrases">Common skill phrases</h3><span class="badge nltk">NLTK</span></header>
+          <p class="method">NLTK collocations: two- and three-word phrases that appear together more often than chance (likelihood ratio), counted sentence by sentence with stopwords removed after pairing.</p>
+          <label class="check"><input type="checkbox" id="phrases-known"> Only phrases in the skill list</label>
+          <ol class="ranked" id="list-phrases"><li>Loading…</li></ol>
+        </article>
+
+        <article class="card" id="card-chunks" aria-labelledby="h-chunks">
+          <header><h3 id="h-chunks">Skill phrases from noun chunks</h3><span class="badge spacy">spaCy</span></header>
+          <p class="method">spaCy's parser finds noun phrases; phrases that are already a known skill, company or place are left out, so these are new candidates.</p>
+          <ol class="ranked" id="list-chunks"><li>Loading…</li></ol>
+        </article>
+
+        <article class="card" id="card-tone" aria-labelledby="h-tone">
+          <header><h3 id="h-tone">Tone of postings</h3><span class="badge nltk">NLTK</span></header>
+          <p class="method">NLTK's VADER scores each sentence from −1 (negative) to +1 (positive); a posting's tone is the average. Legal and benefits boilerplate is skipped.</p>
+          <p class="sub" id="tone-sub"></p>
+          <div class="chart short"><canvas id="chart-tone" role="img" aria-label="Loading chart"></canvas></div>
+          <p class="caveat">VADER was built for social media text, so treat this as a rough signal.</p>
+          <details><summary>Show the numbers</summary><div id="table-tone" class="table-wrap"></div></details>
+        </article>
+
+        <article class="card" id="card-companies" aria-labelledby="h-companies">
+          <header><h3 id="h-companies">Companies mentioned</h3><span class="badge spacy">spaCy</span></header>
+          <p class="method">spaCy named entities labelled <code>ORG</code>, with skills filtered out.</p>
+          <p class="sub" id="companies-sub"></p>
+          <div class="chart"><canvas id="chart-companies" role="img" aria-label="Loading chart"></canvas></div>
+          <details><summary>Show the numbers (and the dataset's company column)</summary><div id="table-companies" class="table-wrap"></div></details>
+        </article>
+
+        <article class="card" id="card-locations" aria-labelledby="h-locations">
+          <header><h3 id="h-locations">Locations mentioned</h3><span class="badge spacy">spaCy</span></header>
+          <p class="method">spaCy named entities labelled <code>GPE</code>/<code>LOC</code>; "Austin" and "Austin, TX" are merged.</p>
+          <p class="sub" id="locations-sub"></p>
+          <div class="chart"><canvas id="chart-locations" role="img" aria-label="Loading chart"></canvas></div>
+          <details><summary>Show the numbers (and the dataset's location column)</summary><div id="table-locations" class="table-wrap"></div></details>
+        </article>
+
+        <article class="card" id="card-titles" aria-labelledby="h-titles">
+          <header><h3 id="h-titles">Job titles</h3><span class="badge spacy">spaCy</span></header>
+          <p class="method">spaCy EntityRuler patterns matched in each posting's title ("Senior Data Analyst" counts as Data analyst).</p>
+          <p class="sub" id="titles-sub"></p>
+          <div class="chart"><canvas id="chart-titles" role="img" aria-label="Loading chart"></canvas></div>
+          <details><summary>Show the numbers</summary><div id="table-titles" class="table-wrap"></div></details>
+        </article>
+
+        <article class="card" id="card-required" aria-labelledby="h-required">
+          <header><h3 id="h-required">Required vs nice to have</h3><span class="badge spacy">spaCy</span></header>
+          <p class="method">spaCy reads the sentence around each skill mention: "must", "required" or "N+ years" → required; "a plus", "preferred", "nice to have" → nice to have.</p>
+          <div class="chart"><canvas id="chart-required" role="img" aria-label="Loading chart"></canvas></div>
+          <details><summary>Show the numbers</summary><div id="table-required" class="table-wrap"></div></details>
+        </article>
+
+        <article class="card" id="card-words" aria-labelledby="h-words">
+          <header><h3 id="h-words">Most common words</h3><span class="badge nltk">NLTK</span></header>
+          <p class="method">NLTK <code>word_tokenize</code>, English stopwords plus job-ad filler words ("experience", "team", "role"…), then <code>FreqDist</code> by posting.</p>
+          <div class="chart"><canvas id="chart-words" role="img" aria-label="Loading chart"></canvas></div>
+          <details><summary>Show the numbers</summary><div id="table-words" class="table-wrap"></div></details>
+        </article>
+
+        <article class="card wide" id="card-examples" aria-labelledby="h-examples">
+          <header><h3 id="h-examples">See spaCy at work</h3><span class="badge spacy">spaCy</span></header>
+          <p class="method">displaCy entity highlights rendered at build time: skills, job titles, companies (ORG) and places (GPE).</p>
+          <label class="filter">Example <select id="example-pick"></select></label>
+          <div id="example-view" class="displacy" tabindex="0">Loading…</div>
+        </article>
+
+        <article class="card wide" id="card-eval" aria-labelledby="h-eval">
+          <header><h3 id="h-eval">How accurate is this?</h3><span class="badge both">spaCy + NLTK</span></header>
+          <p class="method" id="eval-intro">Scores on a small hand-labelled reference set.</p>
+          <div id="eval-tables" class="table-wrap">Loading…</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="analyze" class="analyze" aria-labelledby="h-analyze">
+      <h2 id="h-analyze">Analyze your own posting</h2>
+      <p class="privacy"><strong>Your text stays in your browser.</strong> Python (Pyodide) runs NLTK on your device; nothing is uploaded.</p>
+      <p class="method">In the browser, skills and job titles are found by matching the same pattern lists spaCy uses at build time (spaCy itself can't run in a browser). Words, phrases and tone come from NLTK running live.</p>
+      <label for="posting-input" class="label">Job posting text</label>
+      <textarea id="posting-input" rows="10" maxlength="20000" placeholder="Paste a job posting here…" aria-describedby="char-count analyzer-status"></textarea>
+      <div class="row">
+        <span id="char-count" class="muted">0 / 20,000 characters</span>
+      </div>
+      <div class="row buttons">
+        <button type="button" id="btn-analyze" class="primary">Analyze</button>
+        <button type="button" id="btn-example">Try an example</button>
+        <button type="button" id="btn-clear">Clear</button>
+        <button type="button" id="btn-retry" hidden>Try again</button>
+      </div>
+      <p id="analyzer-status" class="status" role="status" aria-live="polite" data-state="idle">Python loads when you start typing or press Analyze (about 15 MB the first time).</p>
+      <progress id="analyzer-progress" max="4" value="0" hidden></progress>
+
+      <div id="results" hidden>
+        <h3>Your posting, highlighted</h3>
+        <p class="legend small"><mark class="hl skill">skill</mark> <mark class="hl title">job title</mark> found by pattern matching in your browser</p>
+        <div id="res-text" class="res-text" tabindex="0"></div>
+        <div class="grid">
+          <article class="card">
+            <header><h4>Skills found</h4><span class="badge pattern">Pattern lists</span></header>
+            <ul id="res-skills" class="chips"></ul>
+            <h5>Common in the market but missing here</h5>
+            <ul id="res-missing" class="chips muted-chips"></ul>
+          </article>
+          <article class="card">
+            <header><h4>Tone</h4><span class="badge nltk">NLTK</span></header>
+            <p id="res-tone" class="big"></p>
+            <p class="caveat">VADER score from −1 to +1, averaged over sentences.</p>
+          </article>
+          <article class="card">
+            <header><h4>Top words</h4><span class="badge nltk">NLTK</span></header>
+            <ol id="res-words" class="ranked compact"></ol>
+          </article>
+          <article class="card">
+            <header><h4>Repeated phrases</h4><span class="badge nltk">NLTK</span></header>
+            <p class="method">Bigram collocations seen at least twice in your text.</p>
+            <ol id="res-bigrams" class="ranked compact"></ol>
+          </article>
+        </div>
+        <p class="muted small" id="res-meta"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p id="footer-data">Data: "LinkedIn Job Postings (2023–2024)" by arshkon, <a href="https://www.kaggle.com/datasets/arshkon/linkedin-job-postings">Kaggle</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+      <p id="footer-kind"></p>
+      <p>Built with <a href="https://www.nltk.org/">NLTK</a>, <a href="https://spacy.io/">spaCy</a>, <a href="https://pyodide.org/">Pyodide</a> and <a href="https://www.chartjs.org/">Chart.js</a>, hosted on <a href="https://www.netlify.com/">Netlify</a>. ·
+        <a href="resources.html">Resources and documentation</a> ·
+        <a href="https://github.com/Yelyzaveta-Lukina/NLPFinal">Source code on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>

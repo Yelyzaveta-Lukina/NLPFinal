@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources — Job Posting Skills Finder</title>
+  <meta name="description" content="Every library, dataset and guide the Job Posting Skills Finder relies on.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">Job Posting Skills Finder</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./#dashboard">Dashboard</a></li>
+          <li><a href="./#analyze">Analyze your posting</a></li>
+          <li><a href="resources.html" aria-current="page">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap resources">
+    <h1>Resources</h1>
+    <p>Every link this project relies on: the official documentation for each library, the dataset, the source code and the step-by-step guide.</p>
+
+    <h2 id="guide">Project and step-by-step guide</h2>
+    <ul>
+      <li><a href="https://github.com/Yelyzaveta-Lukina/NLPFinal">Source code: the NLPFinal repository on GitHub</a></li>
+      <li><a href="https://github.com/Yelyzaveta-Lukina/NLPFinal/blob/main/README.md">Step-by-step guide: README with local setup, Netlify deploy steps and how to test the analyzer</a></li>
+      <li><a href="https://github.com/Yelyzaveta-Lukina/NLPFinal/blob/main/data/README.md">Data README: how the sample is made and how to swap in the real dataset</a></li>
+      <li><a href="https://github.com/Yelyzaveta-Lukina/NLPFinal/tree/main/docs">Research docs and decision log</a></li>
+    </ul>
+
+    <h2 id="dataset">Dataset</h2>
+    <ul>
+      <li><a href="https://www.kaggle.com/datasets/arshkon/linkedin-job-postings">"LinkedIn Job Postings (2023–2024)" by arshkon on Kaggle</a> — the dataset this project is built for</li>
+      <li><a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a> — the dataset's license; derived data uses it too</li>
+      <li><a href="https://github.com/Kaggle/kaggle-cli/blob/main/docs/README.md">Kaggle CLI documentation</a> — for downloading the dataset once, locally</li>
+    </ul>
+
+    <h2 id="nltk">NLTK (corpus statistics and the in-browser analyzer)</h2>
+    <ul>
+      <li><a href="https://www.nltk.org/">NLTK documentation home</a></li>
+      <li><a href="https://www.nltk.org/api/nltk.tokenize.html">Tokenizers: <code>word_tokenize</code>, <code>sent_tokenize</code></a></li>
+      <li><a href="https://www.nltk.org/howto/corpus.html">Corpus readers, including the stopwords list</a></li>
+      <li><a href="https://www.nltk.org/api/nltk.probability.FreqDist.html"><code>FreqDist</code> API</a></li>
+      <li><a href="https://www.nltk.org/howto/collocations.html">Collocations how-to (bigram and trigram finders, association measures)</a></li>
+      <li><a href="https://www.nltk.org/howto/sentiment.html">Sentiment how-to (VADER)</a></li>
+      <li><a href="https://www.nltk.org/data.html">Installing NLTK data</a> and the <a href="https://www.nltk.org/nltk_data/">NLTK data index</a></li>
+      <li><a href="https://github.com/cjhutto/vaderSentiment">VADER project (Hutto and Gilbert), source of the ±0.05 tone cut-offs</a></li>
+    </ul>
+
+    <h2 id="spacy">spaCy (entities, patterns and noun chunks at build time)</h2>
+    <ul>
+      <li><a href="https://spacy.io/usage">spaCy usage documentation</a></li>
+      <li><a href="https://spacy.io/models/en#en_core_web_sm"><code>en_core_web_sm</code> model card</a> and its <a href="https://github.com/explosion/spacy-models/releases/tag/en_core_web_sm-3.8.0">3.8.0 release</a></li>
+      <li><a href="https://spacy.io/usage/processing-pipelines">Processing pipelines (<code>nlp.pipe</code>, adding components)</a></li>
+      <li><a href="https://spacy.io/usage/linguistic-features">Linguistic features: named entities, noun chunks, dependency parse, lemmas</a></li>
+      <li><a href="https://spacy.io/api/entityruler">EntityRuler API</a> and <a href="https://spacy.io/usage/rule-based-matching">rule-based matching</a></li>
+      <li><a href="https://spacy.io/usage/visualizers">displaCy visualizers</a></li>
+      <li><a href="https://spacy.io/api/scorer">Scorer API (used for the evaluation)</a></li>
+    </ul>
+
+    <h2 id="browser">Python in the browser</h2>
+    <ul>
+      <li><a href="https://pyodide.org/en/stable/">Pyodide documentation</a></li>
+      <li><a href="https://pyodide.org/en/stable/usage/packages-in-pyodide.html">Packages built in Pyodide (NLTK yes, spaCy no)</a></li>
+      <li><a href="https://pyodide.org/en/stable/usage/loading-packages.html">Loading packages (<code>loadPackage</code>)</a></li>
+      <li><a href="https://pyodide.org/en/stable/usage/webworker.html">Using Pyodide in a web worker</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers">MDN: using web workers</a></li>
+    </ul>
+
+    <h2 id="frontend">Charts and web platform</h2>
+    <ul>
+      <li><a href="https://www.chartjs.org/docs/latest/">Chart.js documentation</a> (version 4.6.2 is bundled with the site)</li>
+      <li><a href="https://www.chartjs.org/docs/latest/charts/bar.html">Chart.js bar charts</a> and <a href="https://www.chartjs.org/docs/latest/general/accessibility.html">accessibility</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN: using Fetch</a></li>
+      <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG 2.2: contrast (minimum)</a></li>
+    </ul>
+
+    <h2 id="build">Build and data tools</h2>
+    <ul>
+      <li><a href="https://pandas.pydata.org/docs/">pandas documentation</a> (<a href="https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html"><code>read_csv</code></a>)</li>
+      <li><a href="https://python-jsonschema.readthedocs.io/en/stable/">jsonschema documentation</a> and <a href="https://json-schema.org/draft/2020-12">JSON Schema 2020-12</a></li>
+      <li><a href="https://docs.python.org/3/library/json.html">Python <code>json</code> module</a></li>
+      <li><a href="https://docs.pytest.org/en/stable/">pytest documentation</a> and <a href="https://playwright.dev/python/docs/intro">Playwright for Python</a></li>
+    </ul>
+
+    <h2 id="netlify">Hosting on Netlify</h2>
+    <ul>
+      <li><a href="https://docs.netlify.com/">Netlify documentation</a></li>
+      <li><a href="https://docs.netlify.com/build/configure-builds/file-based-configuration/">File-based configuration (<code>netlify.toml</code>)</a></li>
+      <li><a href="https://docs.netlify.com/build/configure-builds/manage-dependencies/">Managing build dependencies (Python and <code>requirements.txt</code>)</a></li>
+      <li><a href="https://docs.netlify.com/manage/routing/headers/">Custom headers</a></li>
+      <li><a href="https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/">Netlify CLI</a></li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Data: "LinkedIn Job Postings (2023–2024)" by arshkon, <a href="https://www.kaggle.com/datasets/arshkon/linkedin-job-postings">Kaggle</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. ·
+        <a href="./">Back to the dashboard</a> ·
+        <a href="https://github.com/Yelyzaveta-Lukina/NLPFinal">Source code on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
