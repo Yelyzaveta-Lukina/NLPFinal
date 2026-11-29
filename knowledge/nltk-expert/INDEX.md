@@ -11,4 +11,5 @@ Project context lives in `docs/02-nltk.md`.
 | [freqdist.md](freqdist.md) | `FreqDist` methods | https://www.nltk.org/api/nltk.probability.FreqDist.html |
 | [collocations.md](collocations.md) | bigram/trigram finders, filters, association measures | https://www.nltk.org/howto/collocations.html |
 | [vader.md](vader.md) | VADER sentiment (stretch feature) | https://www.nltk.org/howto/sentiment.html |
+| [pyodide-notes.md](pyodide-notes.md) | NLTK in the browser: `loadPackage("nltk")`, shipping stopwords/punkt_tab/VADER as zips, MEMFS limits, load time and size, analyzer code | https://pyodide.org/en/stable/usage/loading-packages.html , https://pyodide.org/en/stable/usage/file-system.html , https://www.nltk.org/api/nltk.data.html |
 | [data-downloads.md](data-downloads.md) | installing `nltk_data`, `NLTK_DATA` | https://www.nltk.org/data.html |
