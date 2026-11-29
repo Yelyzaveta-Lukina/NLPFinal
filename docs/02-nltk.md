@@ -1,11 +1,11 @@
-# 01 — What NLTK does best in the Job Posting Skills Finder
+# 02 — What NLTK does best in the Job Posting Skills Finder
 
 > Role in the app: **statistics over the corpus.** NLTK owns tokenizing, stopword
 > filtering, word/skill frequency, and collocation (bigram/trigram) discovery —
 > the "most in-demand skills" and "common skill phrases" panels.
 
 Verified locally on **NLTK 3.10.4 / Python 3.13** (Nov 2026). Pyodide ships
-**NLTK 3.9.4** as a built-in package (see [04-netlify-deployment.md](04-netlify-deployment.md)),
+**NLTK 3.9.4** as a built-in package (see [05-netlify-architecture.md](05-netlify-architecture.md)),
 and every API used below exists in both versions.
 
 ---
@@ -151,7 +151,7 @@ every collocation ranking.
 
 The strongest design uses NLTK collocations as **candidate skill phrases**: take
 the top N bigrams/trigrams, keep the ones a human (or a skills taxonomy, see
-[03-dataset.md](03-dataset.md)) confirms are skills, and add them as patterns to
+[04-dataset.md](04-dataset.md)) confirms are skills, and add them as patterns to
 spaCy's `PhraseMatcher`/`EntityRuler`. This is the cleanest "NLTK + spaCy
 together" story for the project: NLTK *discovers* phrases statistically, spaCy
 *recognizes* them in context.

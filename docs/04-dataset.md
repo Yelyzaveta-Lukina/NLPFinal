@@ -1,4 +1,4 @@
-# 03 — Free, public job postings dataset
+# 04 — Free, public job postings dataset
 
 > **Recommendation:** use **"LinkedIn Job Postings (2023–2024)"** on Kaggle
 > (by *arshkon*, **CC BY-SA 4.0**). Download it once, build a cleaned
@@ -83,7 +83,7 @@ The matcher needs a seed list. Good free sources:
 |---|---|---|
 | **O\*NET 31.0 Database** — https://www.onetcenter.org/database.html | "Technology Skills" (software/tools by occupation), Skills, and occupation titles + alternate titles (great JOB_TITLE patterns) | **CC BY 4.0** (U.S. Dept. of Labor) |
 | **ESCO** (European Skills/Competences/Occupations) — https://esco.ec.europa.eu/en/use-esco/download | ~13k skills + ~3k occupations with synonyms | free download, attribution to the EU (check terms page) |
-| NLTK collocations + spaCy noun chunks on our own sample | data-driven candidates (see 01 & 02) | ours |
+| NLTK collocations + spaCy noun chunks on our own sample | data-driven candidates (see 02 & 03) | ours |
 
 Practical plan: start with a **hand-curated list of ~200–400 skills** (O*NET
 Technology Skills + common soft skills like *communication, leadership,

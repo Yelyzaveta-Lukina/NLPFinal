@@ -1,4 +1,4 @@
-# 02 — What spaCy does best in the Job Posting Skills Finder
+# 03 — What spaCy does best in the Job Posting Skills Finder
 
 > Role in the app: **understanding each posting.** spaCy owns named entities
 > (companies, locations), rule-based recognition of job titles and skills
@@ -102,7 +102,7 @@ ruler.add_patterns([
   "machine learning", "Machine-Learning" all count as one skill.
 - Save/load patterns as JSONL: `ruler.to_disk("patterns.jsonl")` /
   `ruler.from_disk(...)`. **The same JSONL file can be shipped to the browser**
-  as the gazetteer for the live analyzer (see 04).
+  as the gazetteer for the live analyzer (see 05).
 
 Verified output with the ruler before `ner`:
 `('Senior Data Scientist','JOB_TITLE'), ('Python','SKILL'), ('machine learning','SKILL')`.
@@ -194,7 +194,7 @@ nlp.add_pipe("collect_skills", last=True)
 
 - **Cannot run in the browser via Pyodide** (not a Pyodide package; compiled
   deps `blis`, `thinc`, `cymem`, `preshed`, `murmurhash`, `srsly` are not built
-  for WebAssembly). Details in [04-netlify-deployment.md](04-netlify-deployment.md).
+  for WebAssembly). Details in [05-netlify-architecture.md](05-netlify-architecture.md).
 - Cannot run in Netlify Functions (no Python runtime there).
 - ⇒ spaCy runs **at build time** (Netlify build or GitHub Actions) on the
   dataset, and its outputs (JSON stats + pattern JSONL) are what ship to users.

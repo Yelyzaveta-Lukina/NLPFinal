@@ -12,10 +12,11 @@ with NLTK 3.10.4, spaCy 3.8.18 and `en_core_web_sm` 3.8.0.
 
 | # | File | Topic |
 |---|---|---|
-| 1 | [01-nltk.md](01-nltk.md) | What NLTK does best: tokenizing, stopwords, skill frequency, collocations/bigrams |
-| 2 | [02-spacy.md](02-spacy.md) | What spaCy does best: NER for companies/locations, EntityRuler & PhraseMatcher for skills/titles, lemmas, noun chunks, dependency parsing |
-| 3 | [03-dataset.md](03-dataset.md) | Free public job postings dataset + skill/title vocabularies |
-| 4 | [04-netlify-deployment.md](04-netlify-deployment.md) | What Netlify can/can't run (build-time Python, Functions, Pyodide) + recommended architecture |
+| 1 | [01-use-case.md](01-use-case.md) | The use case: what the app does, who it's for, what users see, NLTK vs spaCy responsibilities |
+| 2 | [02-nltk.md](02-nltk.md) | What NLTK does best: tokenizing, stopwords, skill frequency, collocations/bigrams |
+| 3 | [03-spacy.md](03-spacy.md) | What spaCy does best: NER for companies/locations, EntityRuler & PhraseMatcher for skills/titles, lemmas, noun chunks, dependency parsing |
+| 4 | [04-dataset.md](04-dataset.md) | Free public job postings dataset + skill/title vocabularies |
+| 5 | [05-netlify-architecture.md](05-netlify-architecture.md) | What Netlify can/can't run (build-time Python, Functions, Pyodide) + recommended architecture |
 
 ## Key decisions (TL;DR for the agents)
 

@@ -1,4 +1,4 @@
-# 04 — Netlify: what it can and cannot run, and the recommended architecture
+# 05 — Netlify: what it can and cannot run, and the recommended architecture
 
 > **Bottom line:** Netlify **can run Python only at build time.** Its serverless
 > Functions run **JavaScript/TypeScript or Go** — not Python. In the browser,
@@ -22,7 +22,7 @@ Researched against docs.netlify.com and pyodide.org, Nov 2026.
   `requirements.txt` wins if both exist). Dependencies are cached between builds.
 - The build command can be anything: `python pipeline/build.py && ...`.
 - ⇒ spaCy + `en_core_web_sm` (via the wheel URL in `requirements.txt`, see
-  [02-spacy.md](02-spacy.md)) and NLTK can run on the dataset sample during each
+  [03-spacy.md](03-spacy.md)) and NLTK can run on the dataset sample during each
   deploy and write JSON into the publish folder.
 - Build time limit: Netlify builds are time-boxed (historically **15 minutes**
   by default; *verify in the team's plan settings*). Our measured spaCy speed
@@ -176,7 +176,7 @@ Python NLP, which matches the assignment wording best.
 ```
 
 (Or vendor `nltk_data/` into the repo and drop the downloader step — this also
-avoids NLTK 3.10's proxy refusal noted in [01-nltk.md](01-nltk.md).
+avoids NLTK 3.10's proxy refusal noted in [02-nltk.md](02-nltk.md).
 `/opt/build/repo` is Netlify's checkout path; alternatively set
 `nltk.data.path` inside `build.py` relative to `__file__`.)
 
