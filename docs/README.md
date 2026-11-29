@@ -17,6 +17,7 @@ with NLTK 3.10.4, spaCy 3.8.18 and `en_core_web_sm` 3.8.0.
 | 3 | [03-spacy.md](03-spacy.md) | What spaCy does best: NER for companies/locations, EntityRuler & PhraseMatcher for skills/titles, lemmas, noun chunks, dependency parsing |
 | 4 | [04-dataset.md](04-dataset.md) | Free public job postings dataset + skill/title vocabularies |
 | 5 | [05-netlify-architecture.md](05-netlify-architecture.md) | What Netlify can/can't run (build-time Python, Functions, Pyodide) + recommended architecture |
+| — | [expert-roster.md](expert-roster.md) | The 14 expert agents (orchestrator, meta, NLTK, spaCy, …) with job descriptions and shared skills |
 
 ## Key decisions (TL;DR for the agents)
 
