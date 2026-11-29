@@ -1,0 +1,6 @@
+# Test-only tools (not installed by Netlify, which reads requirements.txt only).
+# The Python playwright version must match the preinstalled Chromium build.
+-r requirements.txt
+pytest==9.*
+playwright==1.63.0
+pytest-playwright==0.7.*

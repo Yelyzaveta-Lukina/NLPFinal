@@ -1,0 +1,46 @@
+# Netlify configuration (owned by netlify-engineer). Settings here override the Netlify UI.
+# Docs: https://docs.netlify.com/build/configure-builds/file-based-configuration/
+#
+# Netlify installs requirements.txt automatically (pip) before the build command,
+# then runs the Python NLP pipeline once per deploy. Nothing is downloaded at build
+# time except the pinned pip packages: the data sample and nltk_data/ are in the repo.
+# No Functions, Edge Functions or servers: the published site is static files only.
+
+[build]
+  command = "python pipeline/build.py"
+  publish = "site"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+
+# Security headers on everything.
+# No Content-Security-Policy yet: Pyodide needs cdn.jsdelivr.net and WebAssembly
+# compilation, and that policy has not been tested in a real deploy (see docs/decisions.md).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+
+# Build outputs change only on deploy: let browsers cache them for an hour.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/patterns/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/nltk_data.zip"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/py/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
