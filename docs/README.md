@@ -18,6 +18,14 @@ with NLTK 3.10.4, spaCy 3.8.18 and `en_core_web_sm` 3.8.0.
 | 4 | [04-dataset.md](04-dataset.md) | Free public job postings dataset + skill/title vocabularies |
 | 5 | [05-netlify-architecture.md](05-netlify-architecture.md) | What Netlify can/can't run (build-time Python, Functions, Pyodide) + recommended architecture |
 | — | [expert-roster.md](expert-roster.md) | The 14 expert agents (orchestrator, meta, NLTK, spaCy, …) with job descriptions and shared skills |
+| — | [agent-brains.md](agent-brains.md) | Each agent's persona, model (opus/sonnet/haiku), personality and knowledge folder |
+| — | [agent-changelog.md](agent-changelog.md) | Log of changes to agents, skills and knowledge |
+
+## The agent team
+
+The roster is built as Claude Code project subagents in `.claude/agents/`, with
+skills in `.claude/skills/` and official-doc knowledge in `knowledge/`. See
+`CLAUDE.md` at the repo root.
 
 ## Key decisions (TL;DR for the agents)
 

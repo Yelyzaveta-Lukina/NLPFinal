@@ -42,8 +42,8 @@ Kaggle downloads need login, so a human or agent with a Kaggle API token does
 this **once, locally**, never in the Netlify build:
 
 ```bash
-pip install kaggle            # token: ~/.kaggle/kaggle.json (Kaggle > Settings > API)
-kaggle datasets download -d arshkon/linkedin-job-postings -p data/raw --unzip
+pip install kaggle            # token: KAGGLE_API_TOKEN env var or ~/.kaggle/access_token
+kaggle datasets download arshkon/linkedin-job-postings -p data/raw --unzip
 ```
 
 ### Building the committed sample

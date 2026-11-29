@@ -96,8 +96,9 @@ import nltk; nltk.data.path.insert(0, "/home/pyodide/nltk_data")
 ```
 
 - Cost: first load downloads several MB (interpreter + NLTK) and takes a few
-  seconds; cache it and show a loading state. Run it in a Web Worker so the UI
-  doesn't freeze.
+  seconds; cache it and show a loading state. Run it in a **module** Web Worker
+  (`new Worker(url, { type: "module" })`) so the UI doesn't freeze — current
+  Pyodide no longer supports classic `importScripts()` workers.
 - Version note: build uses NLTK 3.10.x, browser uses 3.9.4 — the APIs we use
   (`word_tokenize`, `stopwords`, `FreqDist`, collocations) are the same. Pin
   `nltk==3.9.4` in `requirements.txt` too if the team wants identical output.
