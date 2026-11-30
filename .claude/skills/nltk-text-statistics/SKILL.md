@@ -18,6 +18,6 @@ Standing rules for this project. The owner sets the standard and reviews others'
 - "In-demand" = **document frequency**: one `set` of skills per posting into `FreqDist`; report % of postings.
 - Per title: `ConditionalFreqDist((title_id, skill_id) ...)`.
 - Collocations: `BigramCollocationFinder.from_documents(sentences)` (one lowercase alphabetic token list **per sentence**, stopwords still in) → `apply_freq_filter(5)` → `apply_word_filter(lambda w: w in STOP)` → `nbest(BigramAssocMeasures.likelihood_ratio, 50)`. Never remove stopwords before pairing (creates fake pairs like "learning project") and never concatenate postings into one stream (creates cross-posting pairs). PMI only after a frequency filter (it over-rewards rare pairs).
-- Data: load from the vendored, English-only `nltk_data/` zips via `nltk.data.path.insert(0, ...)`; never `nltk.download()` in build or browser.
+- Data: load from the vendored, English-only `nltk_data/` zips via `analyzer.init(path)`, which **replaces** `nltk.data.path` (an `insert(0, ...)` lets a stray unzipped `~/nltk_data` win over our zips); never `nltk.download()` in build or browser.
 - Version: **`nltk==3.9.4` everywhere** — the build pins the version Pyodide ships, so build and browser give identical results. Don't upgrade one side alone (3.10 also refuses proxied downloads unless `NLTK_ALLOW_PROXIED_URLOPEN=1`).
 - References: `knowledge/nltk-expert/`, `docs/02-nltk.md`.

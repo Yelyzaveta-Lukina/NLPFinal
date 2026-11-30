@@ -15,7 +15,7 @@ Source: https://www.nltk.org/data.html
 Recommended system locations: `C:\nltk_data` (Windows),
 `/usr/local/share/nltk_data` (Mac), `/usr/share/nltk_data` (Unix). Set the
 **`NLTK_DATA`** environment variable to point to a non-default top-level
-`nltk_data` folder; in code, `nltk.data.path.insert(0, path)` does the same.
+`nltk_data` folder; in code, set `nltk.data.path`. (Use `nltk.data.path[:] = [...]`, not `insert(0, ...)`: NLTK's `find()` prefers an unzipped package in *any* path entry over our zips, so a stray `~/nltk_data` would silently win — found by the test suite; the code does this in `analyzer.init()`.)
 
 ## Manual install
 

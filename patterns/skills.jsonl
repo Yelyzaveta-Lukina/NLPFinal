@@ -166,7 +166,6 @@
 {"label": "SKILL", "pattern": "microservice architecture", "id": "microservices"}
 {"label": "SKILL", "pattern": "cloud computing", "id": "cloud-computing"}
 {"label": "SKILL", "pattern": "cloud infrastructure", "id": "cloud-computing"}
-{"label": "SKILL", "pattern": "networking", "id": "networking"}
 {"label": "SKILL", "pattern": "tcp/ip", "id": "networking"}
 {"label": "SKILL", "pattern": "cybersecurity", "id": "cybersecurity"}
 {"label": "SKILL", "pattern": "cyber security", "id": "cybersecurity"}
@@ -294,3 +293,109 @@
 {"label": "SKILL", "pattern": "interpersonal skills", "id": "interpersonal-skills"}
 {"label": "SKILL", "pattern": "organizational skills", "id": "organizational-skills"}
 {"label": "SKILL", "pattern": "organisational skills", "id": "organizational-skills"}
+{"label": "SKILL", "pattern": "troubleshooting", "id": "troubleshooting"}
+{"label": "SKILL", "pattern": "troubleshoot", "id": "troubleshooting"}
+{"label": "SKILL", "pattern": "microsoft outlook", "id": "microsoft-outlook"}
+{"label": "SKILL", "pattern": "ms outlook", "id": "microsoft-outlook"}
+{"label": "SKILL", "pattern": "outlook calendar", "id": "microsoft-outlook"}
+{"label": "SKILL", "pattern": "microsoft word", "id": "microsoft-word"}
+{"label": "SKILL", "pattern": "ms word", "id": "microsoft-word"}
+{"label": "SKILL", "pattern": "customer experience", "id": "customer-experience"}
+{"label": "SKILL", "pattern": "client experience", "id": "customer-experience"}
+{"label": "SKILL", "pattern": "auditing", "id": "auditing"}
+{"label": "SKILL", "pattern": "internal audit", "id": "auditing"}
+{"label": "SKILL", "pattern": "audit procedures", "id": "auditing"}
+{"label": "SKILL", "pattern": "cpr", "id": "cpr"}
+{"label": "SKILL", "pattern": "cardiopulmonary resuscitation", "id": "cpr"}
+{"label": "SKILL", "pattern": "bls", "id": "bls"}
+{"label": "SKILL", "pattern": "basic life support", "id": "bls"}
+{"label": "SKILL", "pattern": "acls", "id": "acls"}
+{"label": "SKILL", "pattern": "advanced cardiac life support", "id": "acls"}
+{"label": "SKILL", "pattern": "social media", "id": "social-media"}
+{"label": "SKILL", "pattern": "quality assurance", "id": "quality-assurance"}
+{"label": "SKILL", "pattern": "quality control", "id": "quality-control"}
+{"label": "SKILL", "pattern": "driver's license", "id": "drivers-license"}
+{"label": "SKILL", "pattern": "driver’s license", "id": "drivers-license"}
+{"label": "SKILL", "pattern": "valid driver's license", "id": "drivers-license"}
+{"label": "SKILL", "pattern": "valid driver’s license", "id": "drivers-license"}
+{"label": "SKILL", "pattern": "drivers license", "id": "drivers-license"}
+{"label": "SKILL", "pattern": "driver license", "id": "drivers-license"}
+{"label": "SKILL", "pattern": "cdl", "id": "cdl"}
+{"label": "SKILL", "pattern": "commercial driver's license", "id": "cdl"}
+{"label": "SKILL", "pattern": "commercial driver’s license", "id": "cdl"}
+{"label": "SKILL", "pattern": "class a cdl", "id": "cdl"}
+{"label": "SKILL", "pattern": "payroll", "id": "payroll"}
+{"label": "SKILL", "pattern": "payroll processing", "id": "payroll"}
+{"label": "SKILL", "pattern": "onboarding", "id": "onboarding"}
+{"label": "SKILL", "pattern": "employee onboarding", "id": "onboarding"}
+{"label": "SKILL", "pattern": "decision making", "id": "decision-making"}
+{"label": "SKILL", "pattern": "decision-making", "id": "decision-making"}
+{"label": "SKILL", "pattern": "data entry", "id": "data-entry"}
+{"label": "SKILL", "pattern": "spanish", "id": "spanish"}
+{"label": "SKILL", "pattern": "spanish-speaking", "id": "spanish"}
+{"label": "SKILL", "pattern": "bilingual", "id": "bilingual"}
+{"label": "SKILL", "pattern": "merchandising", "id": "merchandising"}
+{"label": "SKILL", "pattern": "visual merchandising", "id": "merchandising"}
+{"label": "SKILL", "pattern": "technical support", "id": "technical-support"}
+{"label": "SKILL", "pattern": "tech support", "id": "technical-support"}
+{"label": "SKILL", "pattern": "help desk", "id": "technical-support"}
+{"label": "SKILL", "pattern": "helpdesk", "id": "technical-support"}
+{"label": "SKILL", "pattern": "osha", "id": "osha"}
+{"label": "SKILL", "pattern": "forklift", "id": "forklift"}
+{"label": "SKILL", "pattern": "forklifts", "id": "forklift"}
+{"label": "SKILL", "pattern": "lean manufacturing", "id": "lean-six-sigma"}
+{"label": "SKILL", "pattern": "cpa", "id": "cpa"}
+{"label": "SKILL", "pattern": "certified public accountant", "id": "cpa"}
+{"label": "SKILL", "pattern": "inventory management", "id": "inventory-management"}
+{"label": "SKILL", "pattern": "inventory control", "id": "inventory-management"}
+{"label": "SKILL", "pattern": "sharepoint", "id": "sharepoint"}
+{"label": "SKILL", "pattern": "reconciliation", "id": "reconciliation"}
+{"label": "SKILL", "pattern": "reconciliations", "id": "reconciliation"}
+{"label": "SKILL", "pattern": "account reconciliation", "id": "reconciliation"}
+{"label": "SKILL", "pattern": "food safety", "id": "food-safety"}
+{"label": "SKILL", "pattern": "servsafe", "id": "food-safety"}
+{"label": "SKILL", "pattern": "food handling", "id": "food-safety"}
+{"label": "SKILL", "pattern": "strategic planning", "id": "strategic-planning"}
+{"label": "SKILL", "pattern": "financial reporting", "id": "financial-reporting"}
+{"label": "SKILL", "pattern": "financial statements", "id": "financial-reporting"}
+{"label": "SKILL", "pattern": "data management", "id": "data-management"}
+{"label": "SKILL", "pattern": "medical terminology", "id": "medical-terminology"}
+{"label": "SKILL", "pattern": "infection control", "id": "infection-control"}
+{"label": "SKILL", "pattern": "infection prevention", "id": "infection-control"}
+{"label": "SKILL", "pattern": "accounts payable", "id": "accounts-payable"}
+{"label": "SKILL", "pattern": "accounts receivable", "id": "accounts-receivable"}
+{"label": "SKILL", "pattern": "autocad", "id": "autocad"}
+{"label": "SKILL", "pattern": "cad", "id": "autocad"}
+{"label": "SKILL", "pattern": "solidworks", "id": "autocad"}
+{"label": "SKILL", "pattern": "relationship building", "id": "relationship-building"}
+{"label": "SKILL", "pattern": "relationship-building", "id": "relationship-building"}
+{"label": "SKILL", "pattern": "hvac", "id": "hvac"}
+{"label": "SKILL", "pattern": "plumbing", "id": "plumbing"}
+{"label": "SKILL", "pattern": "case management", "id": "case-management"}
+{"label": "SKILL", "pattern": "cash handling", "id": "cash-handling"}
+{"label": "SKILL", "pattern": "cash management", "id": "cash-handling"}
+{"label": "SKILL", "pattern": "conflict resolution", "id": "conflict-resolution"}
+{"label": "SKILL", "pattern": "vital signs", "id": "vital-signs"}
+{"label": "SKILL", "pattern": "patient safety", "id": "patient-safety"}
+{"label": "SKILL", "pattern": "risk assessment", "id": "risk-assessment"}
+{"label": "SKILL", "pattern": "risk assessments", "id": "risk-assessment"}
+{"label": "SKILL", "pattern": "general ledger", "id": "general-ledger"}
+{"label": "SKILL", "pattern": "journal entries", "id": "general-ledger"}
+{"label": "SKILL", "pattern": "multitasking", "id": "multitasking"}
+{"label": "SKILL", "pattern": "multi-tasking", "id": "multitasking"}
+{"label": "SKILL", "pattern": "phlebotomy", "id": "phlebotomy"}
+{"label": "SKILL", "pattern": "lead generation", "id": "lead-generation"}
+{"label": "SKILL", "pattern": "cold calling", "id": "lead-generation"}
+{"label": "SKILL", "pattern": "welding", "id": "welding"}
+{"label": "SKILL", "pattern": "computer networking", "id": "networking"}
+{"label": "SKILL", "pattern": "network administration", "id": "networking"}
+{"label": "SKILL", "pattern": "network infrastructure", "id": "networking"}
+{"label": "SKILL", "pattern": "powershell", "id": "powershell"}
+{"label": "SKILL", "pattern": "servicenow", "id": "servicenow"}
+{"label": "SKILL", "pattern": "sas", "id": "sas"}
+{"label": "SKILL", "pattern": "standard operating procedures", "id": "sop"}
+{"label": "SKILL", "pattern": "sops", "id": "sop"}
+{"label": "SKILL", "pattern": "microsoft teams", "id": "microsoft-teams"}
+{"label": "SKILL", "pattern": "ms teams", "id": "microsoft-teams"}
+{"label": "SKILL", "pattern": "root cause analysis", "id": "root-cause-analysis"}
+{"label": "SKILL", "pattern": "root cause", "id": "root-cause-analysis"}

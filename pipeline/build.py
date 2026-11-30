@@ -90,11 +90,12 @@ def load_postings(path: Path, limit: int | None) -> list[dict]:
 
 
 def run_nlp(postings: list[dict], nlp, title_nlp, skill_words: set[str]) -> list[dict]:
+    employers = {S.normalize_company(p["company"]) for p in postings if p["company"]} - {""}
     """spaCy + NLTK per posting; returns one record per posting."""
     out = []
     items = ((p["text"], i) for i, p in enumerate(postings))
     for doc, i in S.process(nlp, items):
-        rec = S.extract(doc, skill_words)
+        rec = S.extract(doc, skill_words, employers)
         rec.update(N.posting_nltk(postings[i]["text"]))
         tid = S.title_id(title_nlp, postings[i]["title"]) if postings[i]["title"] else None
         rec["title_id"] = tid or (rec["titles"][0]["id"] if rec["titles"] else None)
@@ -135,6 +136,9 @@ def aggregate(postings: list[dict], recs: list[dict], meta: dict) -> dict:
                          "required_pct": N.pct(c["required"], total), "preferred_pct": N.pct(c["preferred"], total),
                          "unspecified_pct": N.pct(c["unspecified"], total)})
     org_df = Counter(o for r in recs for o in set(r["orgs"]))
+    employers = {S.normalize_company(p["company"]) for p in postings if p["company"]} - {""}
+    real_orgs = S.keep_single_word_orgs(org_df, (p["text"] for p in postings), employers)
+    org_df = Counter({k: v for k, v in org_df.items() if k in real_orgs})
     forms = city_forms([r["locations"] for r in recs])
     loc_df = Counter(x for r in recs for x in {forms.get(y, y) for y in r["locations"]})
     col_comp = Counter(p["company"] for p in postings if p["company"])
@@ -150,12 +154,12 @@ def aggregate(postings: list[dict], recs: list[dict], meta: dict) -> dict:
         "required_preferred": req_pref,
         "companies": ranked(org_df, n, 20, source="ner") + ranked(col_comp, n, 20, source="column"),
         "locations": ranked(loc_df, n, 20, source="ner") + ranked(col_loc, n, 20, source="column"),
-        "skill_phrases": N.skill_phrases(sentences, known),
+        "skill_phrases": N.skill_phrases(sentences, known, companies=list(col_comp)),
         "noun_phrases": [{"phrase": k, "n_postings": v, "pct": N.pct(v, n), "known_skill": k in known}
                          for k, v in sorted(np_df.items(), key=lambda kv: (-kv[1], kv[0]))[:30]],
         "top_words": N.top_words([r["words"] for r in recs]),
         "sentiment": N.sentiment_summary([r["sentiment"] for r in recs], [r["title_id"] or "unknown" for r in recs]),
-        "_measures": N.measure_comparison(sentences),
+        "_measures": N.measure_comparison(sentences, known=known, companies=list(col_comp)),
         "_n_untitled": n - sum(title_counts.values()),
     }
 
@@ -237,6 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     nlp, title_nlp = S.build_nlp(PATTERNS), S.build_title_nlp(PATTERNS)
     skill_words = {p["pattern"] for p in S.read_patterns(PATTERNS) if isinstance(p["pattern"], str)}
     log(f"spaCy pipeline: {', '.join(nlp.pipe_names)}")
+    log(f"spaCy worker processes: {S.n_processes()} (set SPACY_N_PROCESS to change)")
     t1 = time.perf_counter()
     recs = run_nlp(postings, nlp, title_nlp, skill_words)
     log(f"spaCy + NLTK per posting: {time.perf_counter() - t1:.1f}s ({len(recs) / (time.perf_counter() - t1):.0f} postings/s)")

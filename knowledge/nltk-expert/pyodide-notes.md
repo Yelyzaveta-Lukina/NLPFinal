@@ -106,7 +106,7 @@ const buf = await (await fetch("/nltk_data.zip")).arrayBuffer();
 pyodide.unpackArchive(buf, "zip", { extractDir: "/home/pyodide/nltk_data" });
 await pyodide.runPythonAsync(`
 import nltk
-nltk.data.path.insert(0, "/home/pyodide/nltk_data")
+nltk.data.path[:] = ["/home/pyodide/nltk_data"]   # only our data (see analyzer.init())
 `);
 ```
 
@@ -160,7 +160,7 @@ Measured locally (npm `pyodide@314.0.8`, uncompressed sizes):
 
 ```python
 import json, nltk
-nltk.data.path.insert(0, "/home/pyodide/nltk_data")
+nltk.data.path[:] = ["/home/pyodide/nltk_data"]   # only our data (see analyzer.init())
 from nltk.corpus import stopwords
 from nltk.tokenize import sent_tokenize, word_tokenize
 from nltk import FreqDist

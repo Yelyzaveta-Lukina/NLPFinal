@@ -5,8 +5,9 @@ same file runs in CPython at build time and in Pyodide in the browser.
 
 Steps (project rules, ``knowledge/data-engineer/cleaning-and-privacy.md``):
 strip HTML tags and entities -> Unicode NFKC -> remove URLs, emails and
-phone numbers -> one bullet or paragraph per line, each ending in sentence
-punctuation -> collapse whitespace.
+phone numbers -> split glued words ("skillsAbility", "compliance.Oversee") ->
+one bullet or paragraph per line, each ending in sentence punctuation ->
+collapse whitespace.
 """
 
 from __future__ import annotations
@@ -25,6 +26,35 @@ _SPACES = re.compile(r"[ \t\f\v ]+")
 _SPACE_BEFORE_PUNCT = re.compile(r" +([,.;:!?])(?=\s|$)")
 _END_PUNCT = (".", "!", "?", ":", ";")
 
+# Real Kaggle descriptions often lose the line break between bullets, gluing
+# words together: "preferredExcellent", "compliance.Oversee". Measured on the
+# 3,000-posting sample: 17,024 camel-case joins in 2,062 postings and 15,507
+# "word.Word" joins in 1,678 postings. Each join becomes a line break, so the
+# sentence splitter (and the collocation recipe) sees the boundary.
+# 1) sentence punctuation glued to the next capitalized word
+_GLUED_PUNCT = re.compile(r"(?<=[a-z][a-z][.!?;:])(?=[A-Z][a-z])")
+# 2) a lowercase word glued to a capitalized word. Brand names such as
+#    PowerPoint, SharePoint, ServiceNow, JavaScript start uppercase, so they
+#    never match; iPhone/eBay have a 1-letter prefix and don't either.
+_GLUED_LOWER = re.compile(r"\b([a-z]{3,})(?=[A-Z][a-z]{2,})")
+# 3) a capitalized word glued to a typical bullet/heading opener
+#    ("QualificationsBachelor", "DescriptionThis"); company names like
+#    CareerStaff or HealthCare are left alone because "Staff"/"Care" aren't openers.
+_OPENERS = ("Ability", "Able", "Bachelor", "Bachelors", "Benefits", "Demonstrated", "Dental",
+            "Education", "Effective", "Excellent", "Experience", "Familiarity", "Flexible",
+            "Health", "High", "Job", "Knowledge", "Life", "Minimum", "Must", "Our", "Paid",
+            "Preferred", "Proficiency", "Proficient", "Proven", "Qualifications", "Required",
+            "Requirements", "Responsibilities", "Retirement", "Skills", "Strong", "The", "This",
+            "Vision", "We", "Working", "You", "Your")
+_GLUED_UPPER = re.compile(r"\b([A-Z][a-z]{2,})(?=(?:" + "|".join(_OPENERS) + r")\b)")
+
+
+def split_glued(text: str) -> str:
+    """Put a line break where bullets were glued together (see the comment above)."""
+    text = _GLUED_PUNCT.sub("\n", text)
+    text = _GLUED_LOWER.sub(r"\1\n", text)
+    return _GLUED_UPPER.sub(r"\1\n", text)
+
 
 def strip_html(text: str) -> str:
     """Turn block tags into line breaks, drop other tags, decode entities."""
@@ -34,10 +64,17 @@ def strip_html(text: str) -> str:
 
 
 def scrub_personal_data(text: str) -> str:
-    """Remove URLs, email addresses and phone numbers."""
-    text = _URL.sub("", text)
-    text = _EMAIL.sub("", text)
-    return _PHONE.sub("", text)
+    """Remove URLs, email addresses and phone numbers.
+
+    Repeats until nothing changes: removing one item can expose another
+    (e.g. "call 310-555-1234www.site.com" -> "call www.site.com").
+    """
+    for _ in range(5):
+        before = text
+        text = _PHONE.sub("", _EMAIL.sub("", _URL.sub("", text)))
+        if text == before:
+            break
+    return text
 
 
 def _tidy_line(line: str) -> str:
@@ -59,6 +96,7 @@ def clean(text: object) -> str:
     text = strip_html(text)
     text = unicodedata.normalize("NFKC", text)
     text = scrub_personal_data(text)
+    text = split_glued(text)
     text = _BULLETS.sub("\n", text)
     lines = (_tidy_line(x) for x in text.replace("\r", "\n").split("\n"))
     return "\n".join(x for x in lines if x)

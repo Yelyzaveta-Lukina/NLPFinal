@@ -65,7 +65,27 @@ BOILERPLATE_SENTENCE_MARKERS = (
     "equal opportunity", "without regard to", "qualified applicants", "regardless of race",
     "reasonable accommodation", "e-verify", "benefits include", "we offer", "this position offers",
     "health insurance", "401(k)", "paid time off", "parental leave", "tuition reimbursement",
+    # added after reviewing the real Kaggle sample (pay, ADA, legal and benefits sections)
+    "essential functions", "essential duty", "physical demands", "pay range", "salary range", "base pay",
+    "compensation range", "pay transparency", "total rewards", "federal, state", "genetic information",
+    "affirmative action", "background check", "drug screen", "drug free", "drug-free", "medical, dental",
+    "dental, vision", "life insurance", "disability insurance", "employee assistance", "stock purchase",
+    "health savings", "employee resource group", "layoff", "please contact", "please visit", "please note",
+    "additional information", "extended periods", "pounds", "diversity, equity", "other duties as assigned",
+    "at-will", "accommodation", "this job description", "vision abilities", "close vision", "stoop", "kneel",
+    "crouch", "lift and/or", "required to stand", "required to sit", "add, subtract", "fractions",
 )
+
+# Frequent job-ad phrases that are not skills (education requirements, places,
+# generic wording). Dropped from collocation rankings, build and browser alike.
+# Chosen by reviewing the real sample's top bigrams; see eval/phrase_judgments.json.
+NON_SKILL_PHRASES = frozenset("""
+high school|school diploma|united states|north america|track record|full time|part time|timely manner|
+long term|wide range|subject matter|high level|fast paced|core values|currently seeking|proven track|
+extended periods|real estate|computer science|health care|mental health|look forward|make sure|day day|
+go above|third party|manage multiple|multiple projects|communicate effectively|positive attitude|
+cover letter|general nature|industry trends
+""".replace("\n", "").split("|"))
 
 _STOP: frozenset[str] = frozenset()
 _VADER = None
@@ -121,12 +141,25 @@ def content_words(sentences: Iterable[list[str]]) -> list[str]:
     return [t for s in sentences for t in s if not is_filtered(t)]
 
 
+def _excluded(ngram: tuple[str, ...], exclude: frozenset[str] | set[str]) -> bool:
+    """True if the n-gram, or any bigram inside it, is in ``exclude``."""
+    if " ".join(ngram) in exclude:
+        return True
+    return any(" ".join(ngram[i:i + 2]) in exclude for i in range(len(ngram) - 1))
+
+
 def collocations(sentences: list[list[str]], n: int = 2, min_freq: int = 5, top: int = 50,
-                 measure: str = "likelihood_ratio") -> list[tuple[tuple[str, ...], float, int]]:
+                 measure: str = "likelihood_ratio", exclude: frozenset[str] | set[str] = NON_SKILL_PHRASES,
+                 fixed_trigrams: bool = True) -> list[tuple[tuple[str, ...], float, int]]:
     """Top n-grams (n=2 or 3) by an association measure, per-sentence recipe.
 
     Returns ``[(ngram, score, freq)]``. Stopwords act as gaps: pairs are built
-    first, then any n-gram containing a filtered word is dropped.
+    first, then any n-gram containing a filtered word is dropped, then n-grams
+    in ``exclude`` (``NON_SKILL_PHRASES`` by default). For trigrams,
+    ``fixed_trigrams`` keeps only fixed expressions: the trigram must account
+    for at least half of the occurrences of each bigram inside it, so
+    "high school diploma" stays but "exceptional customer service" (an adjective
+    + the "customer service" collocation) goes.
     """
     if n == 2:
         finder, measures = BigramCollocationFinder.from_documents(sentences), BigramAssocMeasures
@@ -136,6 +169,12 @@ def collocations(sentences: list[list[str]], n: int = 2, min_freq: int = 5, top:
         raise ValueError("n must be 2 or 3")
     finder.apply_freq_filter(min_freq)
     finder.apply_word_filter(is_filtered)
+    if exclude:
+        finder.apply_ngram_filter(lambda *ng: _excluded(ng, exclude))
+    if n == 3 and fixed_trigrams:
+        pairs = BigramCollocationFinder.from_documents(sentences).ngram_fd
+        keep = lambda ng: all(finder.ngram_fd[ng] >= 0.5 * pairs[ng[i:i + 2]] for i in (0, 1))
+        finder.apply_ngram_filter(lambda *ng: not keep(ng))
     score_fn = getattr(measures, measure)
     scored = finder.score_ngrams(score_fn)[:top]
     return [(ng, float(score), int(finder.ngram_fd[ng])) for ng, score in scored]

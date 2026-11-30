@@ -43,7 +43,7 @@ downloads anything:
 ```python
 from pathlib import Path
 import nltk
-nltk.data.path.insert(0, str(Path(__file__).resolve().parents[1] / "nltk_data"))
+nltk.data.path[:] = [str(Path(__file__).resolve().parents[1] / "nltk_data")]   # replace, don't insert: see analyzer.init()
 ```
 
 To rebuild the folder (only if a package must change), download with

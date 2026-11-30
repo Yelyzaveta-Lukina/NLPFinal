@@ -45,6 +45,11 @@
         },
         "note": {
           "type": "string"
+        },
+        "n_real_sentences": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "gold examples drawn from the real Kaggle sample"
         }
       },
       "required": [

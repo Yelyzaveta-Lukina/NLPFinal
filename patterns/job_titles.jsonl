@@ -109,3 +109,147 @@
 {"label": "JOB_TITLE", "pattern": "supply chain analyst", "id": "supply-chain-analyst"}
 {"label": "JOB_TITLE", "pattern": "logistics coordinator", "id": "supply-chain-analyst"}
 {"label": "JOB_TITLE", "pattern": "logistics analyst", "id": "supply-chain-analyst"}
+{"label": "JOB_TITLE", "pattern": "certified nursing assistant", "id": "certified-nursing-assistant"}
+{"label": "JOB_TITLE", "pattern": "nursing assistant", "id": "certified-nursing-assistant"}
+{"label": "JOB_TITLE", "pattern": "cna", "id": "certified-nursing-assistant"}
+{"label": "JOB_TITLE", "pattern": "licensed practical nurse", "id": "licensed-practical-nurse"}
+{"label": "JOB_TITLE", "pattern": "lpn", "id": "licensed-practical-nurse"}
+{"label": "JOB_TITLE", "pattern": "licensed vocational nurse", "id": "licensed-practical-nurse"}
+{"label": "JOB_TITLE", "pattern": "lvn", "id": "licensed-practical-nurse"}
+{"label": "JOB_TITLE", "pattern": "maintenance technician", "id": "maintenance-technician"}
+{"label": "JOB_TITLE", "pattern": "maintenance tech", "id": "maintenance-technician"}
+{"label": "JOB_TITLE", "pattern": "maintenance mechanic", "id": "maintenance-technician"}
+{"label": "JOB_TITLE", "pattern": "assistant controller", "id": "controller"}
+{"label": "JOB_TITLE", "pattern": "financial controller", "id": "controller"}
+{"label": "JOB_TITLE", "pattern": "general manager", "id": "general-manager"}
+{"label": "JOB_TITLE", "pattern": "assistant manager", "id": "assistant-manager"}
+{"label": "JOB_TITLE", "pattern": "store manager", "id": "store-manager"}
+{"label": "JOB_TITLE", "pattern": "assistant store manager", "id": "store-manager"}
+{"label": "JOB_TITLE", "pattern": "retail store manager", "id": "store-manager"}
+{"label": "JOB_TITLE", "pattern": "board certified behavior analyst", "id": "behavior-analyst"}
+{"label": "JOB_TITLE", "pattern": "behavior analyst", "id": "behavior-analyst"}
+{"label": "JOB_TITLE", "pattern": "bcba", "id": "behavior-analyst"}
+{"label": "JOB_TITLE", "pattern": "business development manager", "id": "business-development-manager"}
+{"label": "JOB_TITLE", "pattern": "business development representative", "id": "business-development-manager"}
+{"label": "JOB_TITLE", "pattern": "business development director", "id": "business-development-manager"}
+{"label": "JOB_TITLE", "pattern": "electrical engineer", "id": "electrical-engineer"}
+{"label": "JOB_TITLE", "pattern": "mechanical engineer", "id": "mechanical-engineer"}
+{"label": "JOB_TITLE", "pattern": "manufacturing engineer", "id": "manufacturing-engineer"}
+{"label": "JOB_TITLE", "pattern": "process engineer", "id": "manufacturing-engineer"}
+{"label": "JOB_TITLE", "pattern": "quality engineer", "id": "quality-engineer"}
+{"label": "JOB_TITLE", "pattern": "civil engineer", "id": "civil-engineer"}
+{"label": "JOB_TITLE", "pattern": "project engineer", "id": "project-engineer"}
+{"label": "JOB_TITLE", "pattern": "vice president", "id": "vice-president"}
+{"label": "JOB_TITLE", "pattern": "receptionist", "id": "receptionist"}
+{"label": "JOB_TITLE", "pattern": "front desk agent", "id": "receptionist"}
+{"label": "JOB_TITLE", "pattern": "front desk associate", "id": "receptionist"}
+{"label": "JOB_TITLE", "pattern": "tax manager", "id": "tax-manager"}
+{"label": "JOB_TITLE", "pattern": "tax senior", "id": "tax-manager"}
+{"label": "JOB_TITLE", "pattern": "tax associate", "id": "tax-manager"}
+{"label": "JOB_TITLE", "pattern": "accounting manager", "id": "accounting-manager"}
+{"label": "JOB_TITLE", "pattern": "finance manager", "id": "accounting-manager"}
+{"label": "JOB_TITLE", "pattern": "attorney", "id": "attorney"}
+{"label": "JOB_TITLE", "pattern": "lawyer", "id": "attorney"}
+{"label": "JOB_TITLE", "pattern": "associate attorney", "id": "attorney"}
+{"label": "JOB_TITLE", "pattern": "paralegal", "id": "paralegal"}
+{"label": "JOB_TITLE", "pattern": "legal assistant", "id": "paralegal"}
+{"label": "JOB_TITLE", "pattern": "physical therapist", "id": "physical-therapist"}
+{"label": "JOB_TITLE", "pattern": "physical therapist assistant", "id": "physical-therapist"}
+{"label": "JOB_TITLE", "pattern": "physical therapy assistant", "id": "physical-therapist"}
+{"label": "JOB_TITLE", "pattern": "occupational therapist", "id": "occupational-therapist"}
+{"label": "JOB_TITLE", "pattern": "personal banker", "id": "personal-banker"}
+{"label": "JOB_TITLE", "pattern": "relationship banker", "id": "personal-banker"}
+{"label": "JOB_TITLE", "pattern": "bank teller", "id": "personal-banker"}
+{"label": "JOB_TITLE", "pattern": "cashier", "id": "cashier"}
+{"label": "JOB_TITLE", "pattern": "retail sales associate", "id": "sales-associate"}
+{"label": "JOB_TITLE", "pattern": "salesperson", "id": "sales-associate"}
+{"label": "JOB_TITLE", "pattern": "beauty advisor", "id": "sales-associate"}
+{"label": "JOB_TITLE", "pattern": "material handler", "id": "material-handler"}
+{"label": "JOB_TITLE", "pattern": "package handler", "id": "material-handler"}
+{"label": "JOB_TITLE", "pattern": "warehouse associate", "id": "material-handler"}
+{"label": "JOB_TITLE", "pattern": "warehouse worker", "id": "material-handler"}
+{"label": "JOB_TITLE", "pattern": "machine operator", "id": "machine-operator"}
+{"label": "JOB_TITLE", "pattern": "production operator", "id": "machine-operator"}
+{"label": "JOB_TITLE", "pattern": "production associate", "id": "machine-operator"}
+{"label": "JOB_TITLE", "pattern": "field service technician", "id": "field-service-technician"}
+{"label": "JOB_TITLE", "pattern": "service technician", "id": "field-service-technician"}
+{"label": "JOB_TITLE", "pattern": "hvac technician", "id": "field-service-technician"}
+{"label": "JOB_TITLE", "pattern": "pharmacy technician", "id": "pharmacy-technician"}
+{"label": "JOB_TITLE", "pattern": "pharmacist", "id": "pharmacy-technician"}
+{"label": "JOB_TITLE", "pattern": "dental assistant", "id": "dental-assistant"}
+{"label": "JOB_TITLE", "pattern": "dental hygienist", "id": "dental-assistant"}
+{"label": "JOB_TITLE", "pattern": "chief financial officer", "id": "chief-financial-officer"}
+{"label": "JOB_TITLE", "pattern": "cfo", "id": "chief-financial-officer"}
+{"label": "JOB_TITLE", "pattern": "territory manager", "id": "territory-manager"}
+{"label": "JOB_TITLE", "pattern": "territory sales manager", "id": "territory-manager"}
+{"label": "JOB_TITLE", "pattern": "sales manager", "id": "sales-manager"}
+{"label": "JOB_TITLE", "pattern": "area sales manager", "id": "sales-manager"}
+{"label": "JOB_TITLE", "pattern": "regional sales manager", "id": "sales-manager"}
+{"label": "JOB_TITLE", "pattern": "director of sales", "id": "sales-manager"}
+{"label": "JOB_TITLE", "pattern": "accounts payable specialist", "id": "accounts-payable-specialist"}
+{"label": "JOB_TITLE", "pattern": "accounts receivable specialist", "id": "accounts-payable-specialist"}
+{"label": "JOB_TITLE", "pattern": "accounts payable clerk", "id": "accounts-payable-specialist"}
+{"label": "JOB_TITLE", "pattern": "accounting clerk", "id": "accounts-payable-specialist"}
+{"label": "JOB_TITLE", "pattern": "billing specialist", "id": "accounts-payable-specialist"}
+{"label": "JOB_TITLE", "pattern": "bookkeeper", "id": "accounts-payable-specialist"}
+{"label": "JOB_TITLE", "pattern": "security officer", "id": "security-officer"}
+{"label": "JOB_TITLE", "pattern": "security guard", "id": "security-officer"}
+{"label": "JOB_TITLE", "pattern": "patient care technician", "id": "patient-care-technician"}
+{"label": "JOB_TITLE", "pattern": "medical technologist", "id": "patient-care-technician"}
+{"label": "JOB_TITLE", "pattern": "laboratory technician", "id": "patient-care-technician"}
+{"label": "JOB_TITLE", "pattern": "lab technician", "id": "patient-care-technician"}
+{"label": "JOB_TITLE", "pattern": "radiology technologist", "id": "radiology-technologist"}
+{"label": "JOB_TITLE", "pattern": "radiologic technologist", "id": "radiology-technologist"}
+{"label": "JOB_TITLE", "pattern": "sonographer", "id": "radiology-technologist"}
+{"label": "JOB_TITLE", "pattern": "cardiac sonographer", "id": "radiology-technologist"}
+{"label": "JOB_TITLE", "pattern": "veterinarian", "id": "veterinarian"}
+{"label": "JOB_TITLE", "pattern": "veterinary technician", "id": "veterinarian"}
+{"label": "JOB_TITLE", "pattern": "financial advisor", "id": "financial-advisor"}
+{"label": "JOB_TITLE", "pattern": "wealth advisor", "id": "financial-advisor"}
+{"label": "JOB_TITLE", "pattern": "financial planner", "id": "financial-advisor"}
+{"label": "JOB_TITLE", "pattern": "director of nursing", "id": "director-of-nursing"}
+{"label": "JOB_TITLE", "pattern": "nurse manager", "id": "director-of-nursing"}
+{"label": "JOB_TITLE", "pattern": "data architect", "id": "data-architect"}
+{"label": "JOB_TITLE", "pattern": "research scientist", "id": "research-scientist"}
+{"label": "JOB_TITLE", "pattern": "research associate", "id": "research-scientist"}
+{"label": "JOB_TITLE", "pattern": "supply chain manager", "id": "supply-chain-manager"}
+{"label": "JOB_TITLE", "pattern": "logistics manager", "id": "supply-chain-manager"}
+{"label": "JOB_TITLE", "pattern": "sourcing manager", "id": "supply-chain-manager"}
+{"label": "JOB_TITLE", "pattern": "procurement manager", "id": "supply-chain-manager"}
+{"label": "JOB_TITLE", "pattern": "human resources manager", "id": "hr-manager"}
+{"label": "JOB_TITLE", "pattern": "hr manager", "id": "hr-manager"}
+{"label": "JOB_TITLE", "pattern": "hr business partner", "id": "hr-manager"}
+{"label": "JOB_TITLE", "pattern": "welder", "id": "welder"}
+{"label": "JOB_TITLE", "pattern": "electrician", "id": "welder"}
+{"label": "JOB_TITLE", "pattern": "plumber", "id": "welder"}
+{"label": "JOB_TITLE", "pattern": "hvac installer", "id": "welder"}
+{"label": "JOB_TITLE", "pattern": "group fitness instructor", "id": "teacher"}
+{"label": "JOB_TITLE", "pattern": "nurse practitioner", "id": "physician"}
+{"label": "JOB_TITLE", "pattern": "physician assistant", "id": "physician"}
+{"label": "JOB_TITLE", "pattern": "line cook", "id": "cook"}
+{"label": "JOB_TITLE", "pattern": "truck driver", "id": "truck-driver"}
+{"label": "JOB_TITLE", "pattern": "delivery driver", "id": "truck-driver"}
+{"label": "JOB_TITLE", "pattern": "cdl driver", "id": "truck-driver"}
+{"label": "JOB_TITLE", "pattern": "store driver", "id": "truck-driver"}
+{"label": "JOB_TITLE", "pattern": "office assistant", "id": "executive-assistant"}
+{"label": "JOB_TITLE", "pattern": "administrative coordinator", "id": "executive-assistant"}
+{"label": "JOB_TITLE", "pattern": "administrative specialist", "id": "executive-assistant"}
+{"label": "JOB_TITLE", "pattern": "plant manager", "id": "plant-manager"}
+{"label": "JOB_TITLE", "pattern": "production manager", "id": "plant-manager"}
+{"label": "JOB_TITLE", "pattern": "production supervisor", "id": "plant-manager"}
+{"label": "JOB_TITLE", "pattern": "construction manager", "id": "construction-manager"}
+{"label": "JOB_TITLE", "pattern": "real estate agent", "id": "real-estate-agent"}
+{"label": "JOB_TITLE", "pattern": "leasing consultant", "id": "real-estate-agent"}
+{"label": "JOB_TITLE", "pattern": "leasing agent", "id": "real-estate-agent"}
+{"label": "JOB_TITLE", "pattern": "property manager", "id": "real-estate-agent"}
+{"label": "JOB_TITLE", "pattern": "community association manager", "id": "real-estate-agent"}
+{"label": "JOB_TITLE", "pattern": "case manager", "id": "case-manager"}
+{"label": "JOB_TITLE", "pattern": "social worker", "id": "case-manager"}
+{"label": "JOB_TITLE", "pattern": "brand manager", "id": "brand-manager"}
+{"label": "JOB_TITLE", "pattern": "marketing assistant", "id": "brand-manager"}
+{"label": "JOB_TITLE", "pattern": "marketing intern", "id": "brand-manager"}
+{"label": "JOB_TITLE", "pattern": "merchandiser", "id": "merchandiser"}
+{"label": "JOB_TITLE", "pattern": "customer service rep", "id": "customer-service-representative"}
+{"label": "JOB_TITLE", "pattern": "human resources generalist", "id": "hr-manager"}
+{"label": "JOB_TITLE", "pattern": "medical biller", "id": "accounts-payable-specialist"}
+{"label": "JOB_TITLE", "pattern": "medical payment poster", "id": "accounts-payable-specialist"}

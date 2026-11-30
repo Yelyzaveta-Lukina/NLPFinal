@@ -42,3 +42,50 @@ Rust-colored uniforms are provided to warehouse staff.
 Hands-on [Kafka|SKILL] and [Redis|SKILL] experience is a strong plus for the [Backend Developer|JOB_TITLE].
 [Walmart|ORG] needs a [Supply Chain Analyst|JOB_TITLE] skilled in [forecasting|SKILL] and [SQL|SKILL].
 Use [Google Analytics|SKILL] and [HubSpot|SKILL] to track campaigns.
+
+# ---------------------------------------------------------------------------------------------
+# Real postings (added Nov 2026): 40 sentences drawn at random (random.Random(7)) from the real
+# Kaggle sample after cleaning, labelled by hand with the same rules. Most have no entities, so
+# they test false positives on real job-ad text. True skills are labelled even when the taxonomy
+# lacks them (English, purchasing, nursing assessment, WAN connectivity, QAD...), so recall is honest.
+# ---------------------------------------------------------------------------------------------
+[Saint Mary’s Health Network|ORG], a member of [Prime Healthcare|ORG], offers incredible opportunities to expand your horizons and be part of a community dedicated to making a difference.
+Bachelor's degree in Biology, Chemistry, Food technology, or related field [Sales|SKILL] experience in nutraceuticals Previous experience of 5+ years in a [sales|SKILL] role Proficiency in [English|SKILL]; [Spanish|SKILL] is a plus Good [negotiation|SKILL], [communication|SKILL], and [presentation skills|SKILL].
+Applicants will be provided confirmation of receipt when your application and/or resume is submitted.
+Attend mandatory in-service trainings provided throughout the year.
+Results-oriented, with the ability to handle multiple time-sensitive projects while focusing on the quality of work delivered and meeting deadlines.
+Car allowance (mileage reimbursement for candidates in [CA|GPE]) and cell phone provided.
+(Mandatory Holidays And On Call Rotation Are Also Required).
+Must have experience creating, updating, and maintaining documentation for programs, system specs, and flow diagrams.
+Performs a [nursing assessment|SKILL] on all patients within 8 hours of admission.
+Squatting - to pick up tools or parts, to perform work tasks at lower levels or inside a machine.
+Required Qualifications of Every Candidate (Education, Experience, Knowledge, Skills and Abilities):
+Assist with documentation for productivity, supply and [inventory analysis|SKILL].
+Demonstrates support/responsibility for the overall functioning of the team.
+If the candidate has extensive experience in [sales|SKILL] and [purchasing|SKILL] of Lumber and Building Materials, pay can range between $60-$70k/year.
+Collaborate with operations, business, and quality functions of [G-ENP|ORG] and our transfer partners.
+National discounts on commonly used items (computers, appliances, services, etc.
+Lead, a team to design and facilitate executive and people [leadership|SKILL] workshops, assessments, [coaching|SKILL] sessions, [mentoring|SKILL] and learning experiences for all employees, catering to diverse styles and needs.
+The requirements listed below are representative of the knowledge, skills, and/or experience required.
+Job postings for higher-volume positions may remain active for longer than the minimum period due to business need and may be closed at any time thereafter at the discretion of the company.
+As the leading provider of Christian and family-friendly content on the Internet, [SWN|ORG] operates over 50 websites.
+You’ll partner with your department and your grade level team on content and instructional strategies that support your students and help all students succeed.
+Plus, [Redfin|ORG] pays a fellow agent to cover your business while you’re away, so you can truly take a vacation.
+This role is part of [Schumacher North America|ORG], which is the largest division of the company.
+Understands and accesses the full breadth of resources across the bank to benefit clients or prospects.
+Make recommendations, review and test changes, enhancements, and each new release as assigned.
+Identify critical supply disruption points in the upstream value chain and formulate an effective strategy for mitigation.
+Continuously open to constructive, developmental feedback, ability to maintain composure even in difficult situations.
+We invite you to participate actively as a part of the [Mount Sinai Health System|ORG] team by:
+This includes a wide range of digital assets such as static, animated, and video content.
+We understand that your career search may look different than others, and embrace the professional, personal, educational, and volunteer opportunities through which people gain experience.
+Note, the range takes into account a broad spectrum of qualifications, including, but not limited to, years of relevant work experience, education, and other relevant qualifications specific to the role.
+If you have a disability and require any assistance in filling out the application for employment email.
+If the hiring manager wants to move forward, you will hear from us within a business day, because we are excited to get you started!
+[Slalom|ORG] welcomes and encourages applications from individuals with disabilities.
+We are a collective of individuals who crave to become better, to push ourselves to new heights and to treat each other as we wish to be treated in return.
+The selected person must have strong [communication skills|SKILL] to be effective in both technical and business requirement discussions.
+Technical degree or certificates in computer hardware and network fields or equivalent work experience Proficient with Problem Man******ment application(s) as part of a [helpdesk|SKILL] Knowledge of [WAN connectivity|SKILL] issues.
+QUALIFICATIONS:Bachelor's Degree in Human Resources, Business, or related field required.
+[General Ledger|SKILL] Management: Manage the [General Ledger|SKILL] system (currently [QAD|SKILL]), including the [General Ledger|SKILL] and [Chart of Accounts|SKILL].
+Ability to work in cross functional teams; excellent [attention to detail|SKILL].

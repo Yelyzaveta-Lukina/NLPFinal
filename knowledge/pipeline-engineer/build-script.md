@@ -20,7 +20,7 @@ Rules:
   only orchestrates (easy to unit-test with fixture postings).
 - `nlp.pipe(..., as_tuples=True)` keeps `job_id` attached to each Doc
   (spaCy docs: input `(text, context)` → output `(doc, context)`).
-- Set `nltk.data.path.insert(0, ROOT/"nltk_data")` — never download in the build.
+- Call `analyzer.init(str(ROOT / "nltk_data"))`, which sets `nltk.data.path[:] = [that folder]` — never download in the build. (Use `nltk.data.path[:] = [...]`, not `insert(0, ...)`: NLTK's `find()` prefers an unzipped package in *any* path entry over our zips, so a stray `~/nltk_data` would silently win — found by the test suite; the code does this in `analyzer.init()`.)
 - Log counts and timings, never raw posting text (deploy logs may be public).
 - Deterministic: sorted outputs, fixed seed, no timestamps inside data files
   except `meta.json.generated_at`.

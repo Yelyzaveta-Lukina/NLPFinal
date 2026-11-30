@@ -1,8 +1,48 @@
 {
-  "kind": "synthetic-demo",
-  "label": "Synthetic demo data (fictional postings)",
-  "generator": "scripts/make_demo_sample.py",
+  "kind": "kaggle-sample",
+  "label": "Sample of LinkedIn Job Postings (2023-2024) by arshkon, Kaggle, CC BY-SA 4.0",
+  "source": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+  "license": "CC BY-SA 4.0 (sampled and cleaned; same license)",
+  "generator": "scripts/make_sample.py",
+  "script_version": 2,
+  "python": "3.13.1",
   "seed": 42,
-  "n_rows": 1000,
-  "note": "Fictional job postings composed from templates for development and demo. Not the Kaggle dataset. Replace with scripts/make_sample.py output for real results."
+  "n_rows": 3000,
+  "row_counts": [
+    {
+      "step": "rows in postings.csv",
+      "rows": 123849
+    },
+    {
+      "step": "title + description 300-15,000 chars",
+      "rows": 122726
+    },
+    {
+      "step": "after dedupe on (title, description)",
+      "rows": 109794
+    },
+    {
+      "step": "random sample (random.Random(42))",
+      "rows": 3000
+    }
+  ],
+  "company_names_from": "postings.csv",
+  "fields_with_urls_emails_phones_removed": 825,
+  "input_file": "postings.csv",
+  "input_bytes": 516843769,
+  "input_sha256": "de33f27c8d1b226014e0cede003404e9b0acb66db718671fda9b3e3538eca6ea",
+  "columns": [
+    "job_id",
+    "title",
+    "company_name",
+    "location",
+    "description",
+    "skills_desc",
+    "formatted_experience_level",
+    "formatted_work_type",
+    "remote_allowed",
+    "listed_time"
+  ],
+  "note": "Real postings, sampled and cleaned (URLs, emails and phone numbers removed).",
+  "post_processing": "1 field re-scrubbed in this repo with make_sample.py v3 (v2 missed a URL that only became visible after a phone number was removed); identical to running v3 on the same postings.csv"
 }

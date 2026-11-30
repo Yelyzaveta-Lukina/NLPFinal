@@ -153,7 +153,9 @@ def evaluate(nlp, patterns_dir: Path, meta: dict, skill_phrases: list[dict], mea
     return {
         "gold": {"n_examples": len(gold), "n_entities": n_ents,
                  "per_label": {lab: sum(1 for g in gold for e in g["entities"] if e[2] == lab) for lab in LABELS},
-                 "note": "Hand-written snippets, independent of the demo-data generator; includes hard cases."},
+                 "note": ("40 hand-written snippets with deliberately hard cases + 40 sentences drawn at random "
+                          "from the real Kaggle sample, all labelled by hand (eval/gold_marked.txt)."),
+                 "n_real_sentences": sum(1 for g in gold if g["id"] > 40)},
         "spacy_ruler_before_ner": before,
         "spacy_ruler_after_ner": after,
         "browser_phrase_matcher": score_browser(patterns_dir, gold),

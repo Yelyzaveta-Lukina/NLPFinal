@@ -15,6 +15,7 @@ What NLTK does here:
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 from typing import Iterable
@@ -85,21 +86,41 @@ def top_words(word_sets: list[set[str]], limit: int = 40) -> list[dict]:
     return [{"w": w, "n_postings": k, "pct": pct(k, n)} for w, k in ranked]
 
 
+def company_ngrams(companies: Iterable[str | None], known: set[str]) -> set[str]:
+    """Lowercase 2- and 3-word pieces of company names ("thermo fisher scientific"),
+    minus taxonomy phrases (a company called "X Supply Chain" mustn't hide "supply chain")."""
+    out: set[str] = set()
+    for name in companies:
+        words = re.findall(r"[a-z]+", (name or "").lower())
+        for n in (2, 3):
+            out.update(" ".join(words[i:i + n]) for i in range(len(words) - n + 1))
+    return out - known
+
+
 def skill_phrases(sentences: list[list[str]], known: set[str], min_freq: int = 5,
-                  top_bigrams: int = 40, top_trigrams: int = 20) -> list[dict]:
-    """Corpus collocations (likelihood ratio). ``known`` = phrase patterns in the taxonomy."""
+                  top_bigrams: int = 40, top_trigrams: int = 20,
+                  companies: Iterable[str | None] = ()) -> list[dict]:
+    """Corpus collocations (likelihood ratio). ``known`` = phrase patterns in the taxonomy.
+
+    Excludes ``A.NON_SKILL_PHRASES`` and pieces of the postings' company names.
+    """
+    exclude = A.NON_SKILL_PHRASES | company_ngrams(companies, known)
     rows = []
     for n, top in ((2, top_bigrams), (3, top_trigrams)):
-        for ng, score, freq in A.collocations(sentences, n=n, min_freq=min_freq, top=top):
+        for ng, score, freq in A.collocations(sentences, n=n, min_freq=min_freq, top=top, exclude=exclude):
             phrase = " ".join(ng)
             rows.append({"phrase": phrase, "n": n, "measure": "likelihood_ratio",
                          "score": round(score, 2), "freq": freq, "known_skill": phrase in known})
     return rows
 
 
-def measure_comparison(sentences: list[list[str]], min_freq: int = 5, top: int = 20) -> dict:
-    """Top bigrams under each association measure (for the evaluation)."""
-    return {m: [" ".join(ng) for ng, _, _ in A.collocations(sentences, n=2, min_freq=min_freq, top=top, measure=m)]
+def measure_comparison(sentences: list[list[str]], min_freq: int = 5, top: int = 20,
+                       known: set[str] = frozenset(), companies: Iterable[str | None] = ()) -> dict:
+    """Top bigrams under each association measure (for the evaluation), with the
+    same exclusions as :func:`skill_phrases` so the measures are compared fairly."""
+    exclude = A.NON_SKILL_PHRASES | company_ngrams(companies, known)
+    return {m: [" ".join(ng) for ng, _, _ in A.collocations(sentences, n=2, min_freq=min_freq, top=top,
+                                                             measure=m, exclude=exclude)]
             for m in MEASURES}
 
 

@@ -43,7 +43,7 @@ import time
 import unicodedata
 from pathlib import Path
 
-SCRIPT_VERSION = 2
+SCRIPT_VERSION = 3
 MIN_CHARS, MAX_CHARS = 300, 15000
 
 # Columns written to the sample (the build reads these; missing ones are left empty).
@@ -73,10 +73,17 @@ _STATES = {
 
 
 def scrub_personal_data(text: str) -> str:
-    """Remove URLs, email addresses and phone numbers."""
-    text = _URL.sub("", text)
-    text = _EMAIL.sub("", text)
-    return _PHONE.sub("", text)
+    """Remove URLs, email addresses and phone numbers.
+
+    Repeats until nothing changes: removing one item can expose another
+    (e.g. "call 310-555-1234www.site.com" -> "call www.site.com").
+    """
+    for _ in range(5):
+        before = text
+        text = _PHONE.sub("", _EMAIL.sub("", _URL.sub("", text)))
+        if text == before:
+            break
+    return text
 
 
 def normalize_location(value: object) -> str:

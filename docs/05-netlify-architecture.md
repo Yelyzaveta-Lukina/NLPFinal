@@ -91,7 +91,7 @@ await pyodide.loadPackage("nltk");
 const buf = await (await fetch("/nltk_data.zip")).arrayBuffer();
 pyodide.unpackArchive(buf, "zip", { extractDir: "/home/pyodide/nltk_data" });
 await pyodide.runPythonAsync(`
-import nltk; nltk.data.path.insert(0, "/home/pyodide/nltk_data")
+import nltk; nltk.data.path[:] = ["/home/pyodide/nltk_data"]
 `);
 ```
 

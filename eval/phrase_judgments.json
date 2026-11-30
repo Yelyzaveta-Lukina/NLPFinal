@@ -1,11 +1,52 @@
 {
-  "_about": "Hand review (eval-analyst, Nov 2026) of every top-20 bigram, under any measure, that is not already a taxonomy phrase. 'accept' = a real skill phrase; everything in the taxonomy counts as accepted automatically. Re-review after changing the data or the filters.",
+  "_about": "Hand review (Nov 2026) of every top-20 bigram, under any of the four measures, on the REAL Kaggle sample (3,000 postings) that is not already a taxonomy phrase. 'accept' = a real skill phrase; taxonomy phrases count as accepted automatically. Reviewed after the non-skill-phrase, company-name and boilerplate-sentence filters (analyzer.NON_SKILL_PHRASES, nlp_nltk.company_ngrams). Re-review after changing the data, the taxonomy or the filters. The previous review was of the synthetic demo data and no longer applies.",
   "accept": [],
   "reject": {
-    "fragment of a known skill (trigram cut to a bigram)": ["adobe creative", "creative suite", "amazon web"],
-    "fragment of a job title": ["full stack"],
-    "company or place name (fictional demo companies, real cities)": ["alpine ski", "bellows college", "blue yonder", "consolidated messenger", "datum corporation", "delightful sinful", "fourth coffee", "liberty delightful", "sinful bakery", "southridge video", "tailspin labs", "tasmanian traders", "wide world", "wingtip toys", "world importers", "north carolina", "salt lake"],
-    "field of study": ["computer science"],
-    "template filler from the synthetic generator": ["budget proposals", "busy periods", "celebrate wins", "client deliverables", "close partnership", "constant pressure", "consumer goods", "data products", "decades ago", "growing name", "internal tools", "onboarding guides", "operational dashboards", "pilot programs", "process documentation", "quality checks", "quarterly plans", "release schedules", "reporting workflows", "serves customers", "service integrations", "training materials", "vendor relationships"]
+    "fragment of a longer skill or requirement": [
+      "valid driver",
+      "office suite"
+    ],
+    "list of two separate items (comma lost in tokenizing)": [
+      "word excel",
+      "cissp cism"
+    ],
+    "department or field, not a skill": [
+      "human resources"
+    ],
+    "verb phrase": [
+      "ensure compliance"
+    ],
+    "place name": [
+      "baton rouge",
+      "palo alto",
+      "puerto rico",
+      "virgin islands"
+    ],
+    "company, school or brand name (incl. glued text)": [
+      "bergdorf goodman",
+      "wellspan ephrata",
+      "saint alphonsus",
+      "syracuse athletics",
+      "mars rover",
+      "discloserdow jones",
+      "companiescdp discloserdow",
+      "worksustainability yearbook",
+      "volitiion iit"
+    ],
+    "non-English text": [
+      "bilingüe internacional",
+      "escuela bilingüe",
+      "equipos rotativos"
+    ],
+    "legal or HR wording": [
+      "bona fide",
+      "aboriginal peoples",
+      "locum tenens"
+    ],
+    "physical environment / duty list": [
+      "airborne particles",
+      "mops restroom",
+      "mats mops"
+    ]
   }
 }

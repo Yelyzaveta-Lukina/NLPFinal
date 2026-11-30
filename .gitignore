@@ -1,5 +1,12 @@
 # Raw dataset: downloaded once from Kaggle, never committed (license + size)
 data/raw/
+# The full Kaggle files, wherever they land
+postings.csv
+companies.csv
+job_postings.csv
+*.csv.zip
+archive.zip
+!tests/fixtures/postings.csv
 
 # Secrets
 .env

@@ -88,7 +88,8 @@ def test_privacy_and_location_rules_match_build():
     for name in ("_URL", "_EMAIL", "_PHONE"):
         assert getattr(m, name).pattern == getattr(TC, name).pattern, name
     assert m._STATES == TC._STATES
-    samples = ["Email a.b@x.io or call +1 (555) 123-4567, www.x.com/apply", "Pay $555-123-4567?", "plain"]
+    samples = ["Email a.b@x.io or call +1 (555) 123-4567, www.x.com/apply", "Pay $555-123-4567?", "plain",
+               "Work 310-555-1234www.apolisrises.com"]   # phone hides a URL (found in real data)
     for s in samples:
         assert m.scrub_personal_data(s) == TC.scrub_personal_data(s)
     for loc in ["New York, New York", "Remote (US)", "", None, "Austin, TX", "United States"]:
@@ -169,3 +170,9 @@ def test_rejects_wrong_csv(lone_script: Path):
     bad.write_text("a,b\n1,2\n", encoding="utf-8")
     res = subprocess.run([sys.executable, "-I", str(lone_script), str(bad)], capture_output=True, text=True)
     assert res.returncode != 0 and "missing column" in res.stderr
+
+
+def test_scrub_removes_url_hidden_behind_phone():
+    m = _load_script()
+    out = m.scrub_personal_data("Work 310-555-1234www.apolisrises.com today")
+    assert not TC._URL.search(out) and not TC._PHONE.search(out), out

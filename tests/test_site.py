@@ -66,6 +66,20 @@ def test_dashboard_renders_all_views(page: Page, base_url_site, errors):
     assert not errors
 
 
+def test_demo_banner_only_for_synthetic_data(page: Page, base_url_site, built_site):
+    import json
+
+    meta = json.loads((built_site / "data" / "meta.json").read_text(encoding="utf-8"))
+    page.goto(base_url_site + "/")
+    expect(page.locator("body[data-ready=true]")).to_be_attached(timeout=20_000)
+    banner = page.locator("#demo-banner")
+    if meta["data_kind"] == "synthetic-demo":
+        expect(banner).to_be_visible()
+    else:
+        expect(banner).to_be_hidden()
+        expect(page.locator("#footer-kind")).to_contain_text("Sampled and cleaned")
+
+
 def test_table_matches_json(page: Page, base_url_site, built_site):
     import json
 

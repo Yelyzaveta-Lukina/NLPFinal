@@ -8,6 +8,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 import build
+import text_cleaning as TC  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -78,3 +79,20 @@ def test_build_is_deterministic(built_site, tmp_path):
 def test_committed_sample_is_labelled():
     info = json.loads((ROOT / "data" / "sample_info.json").read_text(encoding="utf-8"))
     assert info["kind"] in {"synthetic-demo", "kaggle-sample"}
+
+
+def test_committed_sample_is_the_real_kaggle_sample():
+    """data/ holds the real 3,000-posting Kaggle sample, clean of personal data."""
+    import csv
+    import gzip
+
+    info = json.loads((ROOT / "data" / "sample_info.json").read_text(encoding="utf-8"))
+    assert info["kind"] == "kaggle-sample" and info["n_rows"] == 3000 and info["seed"] == 42
+    assert info["source"] == "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings"
+    csv.field_size_limit(10**9)
+    with gzip.open(ROOT / "data" / "postings_sample.csv.gz", "rt", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 3000 and list(rows[0]) == info["columns"]
+    for r in rows:
+        text = r["description"] + " " + r["skills_desc"]
+        assert not (TC._EMAIL.search(text) or TC._PHONE.search(text) or TC._URL.search(text)), r["job_id"]
